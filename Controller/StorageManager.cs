@@ -132,7 +132,7 @@ namespace Topics.Controller
             }
             return topicsList;
         }
-        public List<Teachers> GetAllTeachers()
+        public List<Teachers> GetAllTeachers()// this method retrieves all teachers from the database and returns a list of Teachers objects
         {
             List<Teachers> teachersList = new List<Teachers>();
             string query = "SELECT * FROM Teachers";
@@ -147,14 +147,12 @@ namespace Topics.Controller
                             Teachers teacher = new Teachers()
                             {
                                 TeacherId = reader.GetInt32(0),
-                                TeacherFirstName = reader.GetString(1),
+                                TeacherFirstName = reader.GetString(1), 
                                 TeacherLastName = reader.GetString(2),
-                                TeacherBirthdate = reader.GetDateTime(3).Ticks , 
-                                // convert DateTime -> long
-                                TeacherField = reader.GetString(4),     
-                                TeacherContactNumber = reader.GetString(5),
-                                TeacherEmailAddress = reader.GetString(6),
-
+                                TeacherBirthdate = reader.GetDateTime(3),
+                                TeacherField = reader.GetString(4),
+                                TeacherContactNumber = reader.GetInt32(5),
+                                TeacherEmailAddress = reader.GetString(6)
                             };
                             teachersList.Add(teacher);
                         }
@@ -184,11 +182,13 @@ namespace Topics.Controller
                     {
                         while (reader.Read())
                         {
-                            Subjects subject = new Subjects
+                            Subjects subject = new Subjects()
                             {
                                 SubjectId = reader.GetInt32(0),
                                 SubjectName = reader.GetString(1),
-                                SubjectLevel = reader.GetString(2),
+                                SubjectDescription = reader.GetString(2),
+                                SubjectYearLevel = reader.GetInt32(3),
+                                SubjectSemester = reader.GetInt32(4)
                             };
                             subjectsList.Add(subject);
                         }
@@ -206,7 +206,7 @@ namespace Topics.Controller
             }
             return subjectsList;
         }
-        public List<StudentSubject> GetAllStudentSubjects()
+       /** public List<StudentSubject> GetAllStudentSubjects()
         {
             List<StudentSubject> studentSubjectsList = new List<StudentSubject>();
             string query = "SELECT * FROM StudentSubjects";
@@ -223,6 +223,8 @@ namespace Topics.Controller
                                 StudentId = reader.GetInt32(0),
                                 SubjectId = reader.GetInt32(1)
                                 StudentSubjectID= reader.GetInt32(2)
+                                SubjectName = reader.GetString(3)
+
                             };
                             studentSubjectsList.Add(studentSubject);
                         }
@@ -238,8 +240,8 @@ namespace Topics.Controller
             {
                 Console.WriteLine($"Error retrieving student subjects: {ex.Message}");
             }
-            return studentSubjectsList;
-        }
+            return studentSubjectsList; 
+        } **/
         public List<TeacherSubject> GetAllTeacherSubjects()
         {
             List<TeacherSubject> teacherSubjectsList = new List<TeacherSubject>();

@@ -11,24 +11,27 @@ namespace Topics.Model
         public int TeacherId { get; set; }
         public string TeacherFirstName { get; set; }
         public string TeacherLastName { get; set; }
-        public long TeacherBirthdate { get; set; }
-        public int TeacherField { get; set; }
+        public DateTime TeacherBirthdate { get; set; }
+        public string TeacherField { get; set; }
         public int TeacherContactNumber { get; set; }
         public string TeacherEmailAddress { get; set; }
 
-        public Teachers(int TeacherId, string TeacherFirstName, string TeacherLastName,
-            string TeacherBirthdate, int TeacherField, int TeacherContactNumber,
-            string TeacherEmailAddress)
+        public Teachers(int teacherId, string teacherFirstName, string teacherLastName,
+            DateTime teacherBirthdate, string teacherField, int teacherContactNumber,
+            string teacherEmailAddress)
         {
-            TeacherId = TeacherId;
-            TeacherFirstName = TeacherFirstName;
-            TeacherLastName = TeacherLastName;
-            TeacherBirthdate = TeacherBirthdate;
-            TeacherField = TeacherField;
-            TeacherContactNumber = TeacherContactNumber;
-            TeacherEmailAddress = TeacherEmailAddress;
+            TeacherId = teacherId;
+            TeacherFirstName = teacherFirstName;
+            TeacherLastName = teacherLastName;
+            TeacherBirthdate = teacherBirthdate;
+            TeacherField = teacherField;
+            TeacherContactNumber = teacherContactNumber;
+            TeacherEmailAddress = teacherEmailAddress;
         }
 
+        public Teachers()
+        {
+        }
     }
     
 }
