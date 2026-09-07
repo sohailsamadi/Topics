@@ -18,15 +18,33 @@ namespace Topics.View
             Console.WriteLine("5 Exit");
             Console.WriteLine("Select an option:");
         }
-        public void DisplayTopicsList(List<Topics> topicsList)
+        public void DisplayTopics(List<TopicsForSubjects> topicsList)
         {
             Console.WriteLine("Topics List:");
-            foreach (Topics topicobject in topicsList)
+            foreach (TopicsForSubjects topicobject in topicsList)
             {
                 Console.WriteLine($"Name: {topicobject.topicName}, Level:" +
                     $" {topicobject.topicLevel}, Description: {topicobject.topicDescription}," +
                     $" Subject: {topicobject.topicSubject}, Pages: {topicobject.topicPages}");
             }
+        }
+
+        public void DisplayMessage(string message)
+        {
+            Console.WriteLine(message);
+        }
+        public string GetInput(string prompt)
+        {
+            return Console.ReadLine();
+        }
+        public int GetIntInput()
+        {
+            return int.Parse(Console.ReadLine());
+        }
+
+        internal static void DisplayStudentsMenu()
+        {
+            throw new NotImplementedException();
         }
     }
 }
