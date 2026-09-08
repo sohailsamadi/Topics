@@ -18,7 +18,6 @@ namespace Topics.Model
         public int studentYearLevel { get; set; }
         public long studentContactNumber { get; set; }
         public string studentEmailAddress { get; set; }
-        public int studentNationalID { get; set; }
 
 
         public Students(int studentId, string studentFirstname, string studentLastName,
@@ -34,7 +33,6 @@ namespace Topics.Model
             this.studentYearLevel = studentYearLevel;    
             this.studentContactNumber = studentContactNumber;
             this.studentEmailAddress = studentEmailAddress;
-            this.studentNationalID = studentNationalID;
         }   
 
         public Students()
