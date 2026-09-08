@@ -12,16 +12,13 @@ namespace Topics.Model
         public string SubjectName { get; set; }
         public string SubjectDescription { get; set; }
         public int SubjectYearLevel { get; set; }
-        public int SubjectSemester { get; set; }
         public Subjects(int subjectId, string subjectName,
-            string subjectDescription, int subjectYearLevel,
-            int subjectSemester)
+            string subjectDescription, int subjectYearLevel)
         {
             SubjectId = subjectId;
             SubjectName = subjectName;
             SubjectDescription = subjectDescription;
             SubjectYearLevel = subjectYearLevel;
-            SubjectSemester = subjectSemester;
         }
 
         public Subjects()
