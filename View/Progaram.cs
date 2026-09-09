@@ -10,7 +10,7 @@ using Topics.Controller;
 
 namespace Topics.View
 {
-    internal class Progaram
+    public class Progaram
     {
         public static StorageManager storagemanager;
         public static ConsoleView consoleView;

@@ -8,7 +8,7 @@ namespace Topics.Model
 {
     public class Teachers
     {
-        public int TeacherId { get; set; }
+        public int TeacherID { get; set; }
         public string TeacherFirstName { get; set; }
         public string TeacherLastName { get; set; }
         public DateTime TeacherBirthdate { get; set; }
@@ -20,7 +20,7 @@ namespace Topics.Model
             DateTime teacherBirthdate, string teacherField, int teacherContactNumber,
             string teacherEmailAddress)
         {
-            TeacherId = teacherId;
+            TeacherID = teacherId;
             TeacherFirstName = teacherFirstName;
             TeacherLastName = teacherLastName;
             TeacherBirthdate = teacherBirthdate;
