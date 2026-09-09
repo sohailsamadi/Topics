@@ -1,12 +1,13 @@
 ﻿using Microsoft.IdentityModel.Protocols;
 using System;
 using System.Collections.Generic;
-using System.Data.SqlClient;
+using System.Data.Common;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using Topics.Controller;
+using Microsoft.Data.SqlClient;
 
 namespace Topics.View
 {
@@ -16,12 +17,12 @@ namespace Topics.View
         public static ConsoleView consoleView;
         static void Main(string[] args)
         {
-            string connectionString = "Data Source=DESKTOP-0F7J9G3;Initial Catalog=Topics;Integrated Security=True";                                                          
+            string connectionString = "Data Source=DESKTOP-0F7J9G3;Initial Catalog=Topics;Integrated Security=True";
             storagemanager = new StorageManager(connectionString);
             consoleView = new ConsoleView();
             bool exit = false;
             while (!exit)
-            { 
+            {
                 consoleView.DisplayTopicsMenu();
                 string choice = consoleView.GetInput("Select an option: ");
 
@@ -32,15 +33,17 @@ namespace Topics.View
 
                         break;
                     case "2":
-                        UpdateTopics();
+                        UpdateTopicsName();
 
                         break;
                     case "3":
-                        InserTopics();
+                        InserNewTopics();
                         break;
 
                     case "5":
-                        DeleteTopics();
+                        DeleteTopicsByName();
+                        //need to ensure that cannot delete if the link to an exissting
+                        //relationships and catches errors.
                         break;
 
                     case "6":
@@ -51,10 +54,80 @@ namespace Topics.View
                         consoleView.DisplayMessage("Invalid option. Please try again.");
                         break;
                 }
-
             }
-            storagemanager.CloseConnection();
+
         }
+        //    consoleView.DisplayStudentsMenu();
+        //    string choice1 = consoleView.GetInput("Select an option: ");
+        //    switch (choice1)
+        //    {
+        //        case "1":
+        //            ViewAllStudents();
+        //            break;
+        //        case "2":
+        //            UpdateStudents();
+        //            break;
+        //        case "3":
+        //            InsertStudents();
+        //            break;
+        //        case "4":
+        //            DeleteStudents();
+        //            break;
+        //        case "5":
+        //            exit = true;
+        //            break;
+        //        default:
+        //            consoleView.DisplayMessage("Invalid option. Please try again.");
+        //            break;
+        //    }
+        //    consoleView.DisplayTeachersMenu();
+        //     string choice2 = consoleView.GetInput("Select an option: ");
+        //    switch (choice2)
+        //    {
+        //        case "1":
+        //            ViewAllTeachers();
+        //            break;
+        //        case "2":
+        //            UpdateTeachers();
+        //            break;
+        //        case "3":
+        //            InsertTeachers();
+        //            break;
+        //        case "4":
+        //            DeleteTeachers();
+        //            break;
+        //        case "5":
+        //            exit = true;
+        //            break;
+        //        default:
+        //            consoleView.DisplayMessage("Invalid option. Please try again.");
+        //            break;
+        //    }
+        //    consoleView.DisplaysubjectsMenu();
+        //    string choice3 = consoleView.GetInput("Select an option: ");
+        //    switch (choice3)
+        //    {
+        //        case "1":
+        //            ViewAllSubjects();
+        //            break;
+        //        case "2":
+        //            UpdateSubjects();
+        //            break;
+        //        case "3":
+        //            InsertSubjects();
+        //            break;
+        //        case "4":
+        //            DeleteSubjects();
+        //            break;
+        //        case "5":
+        //            exit = true;
+        //            break;
+        //        default:
+        //            consoleView.DisplayMessage("Invalid option. Please try again.");
+        //            break;
+        //    }
+        //    storagemanager.CloseConnection();
+        //}
 
         private static void ViewAllTopics()
         {
@@ -62,7 +135,7 @@ namespace Topics.View
             consoleView.DisplayTopics(topicsList);
         }
 
-        private static void UpdateTopics()
+        private static void UpdateTopicsName()
         {
             consoleView.DisplayMessage("enter topic id to update:");
             int topicId = consoleView.GetIntInput();
@@ -71,7 +144,7 @@ namespace Topics.View
             int rowsAffected = storagemanager.UpdateTopic(topicId, TopicName);
             consoleView.DisplayMessage($"Rows affected: {rowsAffected}");
         }
-        private static void InserTopics()
+        private static void InserNewTopics()
         {
             consoleView.DisplayMessage("Enter the new topic name:");
             string topicName = consoleView.GetInput("Enter topic name: ");
@@ -80,7 +153,7 @@ namespace Topics.View
         }
 
 
-        private static void DeleteTopics()
+        private static void DeleteTopicsByName()
         {
             int rowsAffected;
             consoleView.DisplayMessage("Enter the name of the topic to delete:");
@@ -99,16 +172,20 @@ namespace Topics.View
                 }
 
             }
-            catch (SQLException ex)
+            catch (SqlException ex)
             {
-                if (ex.Number == 547) // SQL Server error code for foreign key violation
+                if (ex.Number == 547) // FK violation
                 {
-                    consoleView.DisplayMessage($"Cannot delete topic because it is referenced by existing products.");
+                    consoleView.DisplayMessage("Cannot delete topic because it is referenced by existing products.");
                 }
                 else
                 {
                     consoleView.DisplayMessage($"SQL Error occurred while deleting topic: {ex.Message}");
                 }
+            }
+            catch (DbException ex)
+            {
+                consoleView.DisplayMessage($"Database error occurred while deleting topic: {ex.Message}");
             }
             catch (Exception ex)
             {
@@ -119,5 +196,4 @@ namespace Topics.View
 
         }
     }
-
 }
