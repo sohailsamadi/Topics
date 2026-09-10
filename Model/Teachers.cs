@@ -15,6 +15,7 @@ namespace Topics.Model
         public string TeacherField { get; set; }
         public int TeacherContactNumber { get; set; }
         public string TeacherEmailAddress { get; set; }
+        public int TeacherId { get; internal set; }
 
         public Teachers(int teacherId, string teacherFirstName, string teacherLastName,
             DateTime teacherBirthdate, string teacherField, int teacherContactNumber,

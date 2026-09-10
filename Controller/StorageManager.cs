@@ -51,9 +51,6 @@ namespace Topics.Controller
             }
         }
 
-        public List<TopicsForSubjects> AllTopicsForSubjects { get; internal set; }
-        public List<TopicsForSubjects> AllTopics { get; internal set; }
-
         public void CloseConnection()// This is a method that closes the connection to the database if it is open.
         {
             if (conn != null && conn.State == System.Data.ConnectionState.Open)
@@ -62,73 +59,51 @@ namespace Topics.Controller
                 Console.WriteLine("Connection closed.");
             }
         }
-        //public List<Students> GetAllStudents()// This is a method that retrieves all students from the database and returns a list of Students objects.
-        //{
-        //    List<Students> studentsList = new List<Students>();
-        //    string query = "SELECT * FROM Students";
-        //    try
-        //    {
-        //       using (SqlCommand command = new SqlCommand(query, conn))
-        //       {
-        //            using (SqlDataReader reader = command.ExecuteReader())
-        //            {
-        //                while (reader.Read())
-        //                {
-        //                    Students student = new Students();
-        //                    {
-        //                      student.studentId = reader.GetInt32(0);
-        //                      student.studentFirstname = reader.GetString(1);
-        //                      student.studentLastName = reader.GetString(2);
-        //                      student.studentAge = reader.GetInt32(3);
-        //                      student.studentBirthDate = reader.GetDateTime(4);
-        //                      student.studentGender = reader.GetString(5);
-        //                      student.studentYearLevel = reader.GetInt32(6);
-        //                      student.studentContactNumber = reader.GetInt64(7);
-        //                      student.studentEmailAddress = reader.GetString(8);
-        //                      student.studentNationalID = reader.GetInt32(9);
-        //                    }
-        //                    ;
-        //                    studentsList.Add(student); 
-        //                }
-        //                reader.Close();
-        //            }
-        //        }
-        //    }
-        //    catch (SqlException ex)
-        //    {
-        //        Console.WriteLine($"SQL Error: {ex.Message}");
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        Console.WriteLine($"Error retrieving students: {ex.Message}");
-        //    }
-        //    return studentsList;    
+        public List<Students> GetAllStudents()// This is a method that retrieves all students from the database and returns a list of Students objects.
+        {
+            List<Students> studentsList = new List<Students>();
+            string query = "SELECT * FROM Students";
+            try
+            {
+                using (SqlCommand command = new SqlCommand(query, conn))
+                {
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            Students student = new Students();
+                            {
+                                student.studentId = reader.GetInt32(0);
+                                student.studentFirstname = reader.GetString(1);
+                                student.studentLastName = reader.GetString(2);
+                                student.studentAge = reader.GetInt32(3);
+                                student.studentBirthDate = reader.GetDateTime(4);
+                                student.studentGender = reader.GetString(5);
+                                student.studentYearLevel = reader.GetInt32(6);
+                                student.studentContactNumber = reader.GetInt64(7);
+                                student.studentEmailAddress = reader.GetString(8);
+                                student.studentNationalID = reader.GetInt32(9);
+                            }
+                            ;
+                            studentsList.Add(student);
+                        }
+                        reader.Close();
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                Console.WriteLine($"SQL Error: {ex.Message}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error retrieving students: {ex.Message}");
+            }
+            return studentsList;
 
 
-        //}
+        }
 
-        //internal int DeleteTopic(int topicId)
-        //{
-        //    throw new NotImplementedException();
-        //}
-
-        //internal int DeleteTopicByName(string topicName)
-        //{
-        //    throw new NotImplementedException();
-        //}
-
-        //internal List<TopicsForSubjects> AllTopics => throw new NotImplementedException();
-
-        //internal int InsertTopic(string topicName)
-        //{
-        //    throw new NotImplementedException();
-        //}
-
-        //internal int UpdateTopic(int topicId, string topicName)
-        //{
-        //    throw new NotImplementedException();
-        //}
-    
         public List<TopicForSubjects> GetAllTopics()
         {
            List<TopicForSubjects> topicsList = new List<TopicForSubjects>();
@@ -166,95 +141,80 @@ namespace Topics.Controller
             }
             return topicsList;
         }
-
-        internal int DeleteTopicByName(string topicName)
+        public List<Teachers> GetAllTeachers()// this method retrieves all teachers from the database and returns a list of Teachers objects
         {
-            throw new NotImplementedException();
+            List<Teachers> teachersList = new List<Teachers>();
+            string query = "SELECT * FROM Teachers";
+            try
+            {
+                using (SqlCommand command = new SqlCommand(query, conn))
+                {
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            Teachers teacher = new Teachers()
+                            {
+                                TeacherId = reader.GetInt32(0),
+                                TeacherFirstName = reader.GetString(1),
+                                TeacherLastName = reader.GetString(2),
+                                TeacherBirthdate = reader.GetDateTime(3),
+                                TeacherField = reader.GetString(4),
+                                TeacherContactNumber = reader.GetInt32(5),
+                                TeacherEmailAddress = reader.GetString(6)
+                            };
+                            teachersList.Add(teacher);
+                        }
+                        reader.Close();
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                Console.WriteLine($"SQL Error: {ex.Message}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error retrieving teachers: {ex.Message}");
+            }
+            return teachersList;
         }
-
-        internal int InsertTopic(string topicName)
+        public List<Subjects> GetAllSubjects()
         {
-            throw new NotImplementedException();
+            List<Subjects> subjectsList = new List<Subjects>();
+            string query = "SELECT * FROM Subjects";
+            try
+            {
+                using (SqlCommand command = new SqlCommand(query, conn))
+                {
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            Subjects subject = new Subjects()
+                            {
+                                SubjectId = reader.GetInt32(0),
+                                SubjectName = reader.GetString(1),
+                                SubjectDescription = reader.GetString(2),
+                                SubjectYearLevel = reader.GetInt32(3),
+                                SubjectSemester = reader.GetInt32(4)
+                            };
+                            subjectsList.Add(subject);
+                        }
+                        reader.Close();
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                Console.WriteLine($"SQL Error: {ex.Message}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error retrieving subjects: {ex.Message}");
+            }
+            return subjectsList;
         }
-
-        internal int UpdateTopic(int topicId, string topicName)
-        {
-            throw new NotImplementedException();
-        }
-        //public List<Teachers> GetAllTeachers()// this method retrieves all teachers from the database and returns a list of Teachers objects
-        //{
-        //    List<Teachers> teachersList = new List<Teachers>();
-        //    string query = "SELECT * FROM Teachers";
-        //    try
-        //    {
-        //        using (SqlCommand command = new SqlCommand(query, conn))
-        //        {
-        //            using (SqlDataReader reader = command.ExecuteReader())
-        //            {
-        //                while (reader.Read())
-        //                {
-        //                    Teachers teacher = new Teachers()
-        //                    {
-        //                        TeacherId = reader.GetInt32(0),
-        //                        TeacherFirstName = reader.GetString(1), 
-        //                        TeacherLastName = reader.GetString(2),
-        //                        TeacherBirthdate = reader.GetDateTime(3),
-        //                        TeacherField = reader.GetString(4),
-        //                        TeacherContactNumber = reader.GetInt32(5),
-        //                        TeacherEmailAddress = reader.GetString(6)
-        //                    };
-        //                    teachersList.Add(teacher);
-        //                }
-        //                reader.Close();
-        //            }
-        //        }
-        //    }
-        //    catch (SqlException ex)
-        //    {
-        //        Console.WriteLine($"SQL Error: {ex.Message}");
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        Console.WriteLine($"Error retrieving teachers: {ex.Message}");
-        //    }
-        //    return teachersList;
-        //}
-        //public List<Subjects> GetAllSubjects()
-        //{
-        //    List<Subjects> subjectsList = new List<Subjects>();
-        //    string query = "SELECT * FROM Subjects";
-        //    try
-        //    {
-        //        using (SqlCommand command = new SqlCommand(query, conn))
-        //        {
-        //            using (SqlDataReader reader = command.ExecuteReader())
-        //            {
-        //                while (reader.Read())
-        //                {
-        //                    Subjects subject = new Subjects()
-        //                    {
-        //                        SubjectId = reader.GetInt32(0),
-        //                        SubjectName = reader.GetString(1),
-        //                        SubjectDescription = reader.GetString(2),
-        //                        SubjectYearLevel = reader.GetInt32(3),
-        //                        SubjectSemester = reader.GetInt32(4)
-        //                    };
-        //                    subjectsList.Add(subject);
-        //                }
-        //                reader.Close();
-        //            }
-        //        }
-        //    }
-        //    catch (SqlException ex)
-        //    {
-        //        Console.WriteLine($"SQL Error: {ex.Message}");
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        Console.WriteLine($"Error retrieving subjects: {ex.Message}");
-        //    }
-        //    return subjectsList;
-        //}
 
     }
 }
