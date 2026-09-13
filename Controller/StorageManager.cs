@@ -82,7 +82,6 @@ namespace Topics.Controller
                                 student.studentYearLevel = reader.GetInt32(6);
                                 student.studentContactNumber = reader.GetInt64(7);
                                 student.studentEmailAddress = reader.GetString(8);
-                                student.studentNationalID = reader.GetInt32(9);
                             }
                             ;
                             studentsList.Add(student);
@@ -197,7 +196,6 @@ namespace Topics.Controller
                                 SubjectName = reader.GetString(1),
                                 SubjectDescription = reader.GetString(2),
                                 SubjectYearLevel = reader.GetInt32(3),
-                                SubjectSemester = reader.GetInt32(4)
                             };
                             subjectsList.Add(subject);
                         }
