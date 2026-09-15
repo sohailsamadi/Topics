@@ -91,6 +91,16 @@ namespace Topics.View
             }
         }
 
-    }
 
+        public void DisplayMessage(string message)
+        {
+            Console.WriteLine(message);
+        }
+
+        public string GetInput()
+        {
+            return Console.ReadLine();
+        }
+
+    }
 }

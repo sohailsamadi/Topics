@@ -15,18 +15,18 @@ namespace Topics.View
     public class Progaram
     {
         public static StorageManager storageManager;
-        public static ConsoleView consoleView;
+        public static ConsoleView myconsoleView;
         static void Main(string[] args)
         {
             string connectionString = "Data Source=DESKTOP-0F7J9G3;Initial Catalog=Topics;Integrated Security=True";
             storageManager = new StorageManager(connectionString);
-            consoleView = new ConsoleView();
+            myconsoleView = new ConsoleView();
             bool exit = false;
             while (!exit)
             {
                 // Topics menu
-                consoleView.DisplayTopicsMenu();
-                string choice = consoleView.GetInput();
+                myconsoleView.DisplayTopicsMenu();
+                string choice = myconsoleView.GetInput();
 
                 switch (choice)
                 {
@@ -48,15 +48,16 @@ namespace Topics.View
                         exit = true;
                         break;
                     default:
-                        consoleView.DisplayMessage("Invalid option. Please try again.");
+                        myconsoleView.DisplayMessage("Invalid option. Please try again.");
                         break;
                 }
 
                 if (exit) break;
 
                 // Students menu
-                consoleView.DisplayStudentsMenu();
-                string choice1 = consoleView.GetInput("Select an option: ");
+                myconsoleView.DisplayStudentsMenu();
+                myconsoleView.DisplayMessage("Select an option: ");
+                string choice1 = myconsoleView.GetInput() ;
                 switch (choice1)
                 {
                     case "1":
@@ -76,15 +77,16 @@ namespace Topics.View
                         exit = true;
                         break;
                     default:
-                        consoleView.DisplayMessage("Invalid option. Please try again.");
+                        myconsoleView.DisplayMessage("Invalid option. Please try again.");
                         break;
                 }
 
                 if (exit) break;
 
                 // Teachers menu
-                consoleView.DisplayTeachersMenu();
-                string choice2 = consoleView.GetInput("Select an option: ");
+                myconsoleView.DisplayTeachersMenu();
+                myconsoleView.DisplayMessage("Select an option: ");
+                string choice2 = myconsoleView.GetInput();
                 switch (choice2)
                 {
                     case "1":
@@ -103,15 +105,15 @@ namespace Topics.View
                         exit = true;
                         break;
                     default:
-                        consoleView.DisplayMessage("Invalid option. Please try again.");
+                        myconsoleView.DisplayMessage("Invalid option. Please try again.");
                         break;
                 }
 
                 if (exit) break;
 
                 // Subjects menu
-                consoleView.DisplaySubjectsMenu();
-                string choice3 = consoleView.GetInput("Select an option: ");
+                myconsoleView.DisplaySubjectsMenu();
+                string choice3 = myconsoleView.GetInput("Select an option: ");
                 switch (choice3)
                 {
                     case "1":
@@ -130,7 +132,7 @@ namespace Topics.View
                         exit = true;
                         break;
                     default:
-                        consoleView.DisplayMessage("Invalid option. Please try again.");
+                        myconsoleView.DisplayMessage("Invalid option. Please try again.");
                         break;
                 }
             } // end while
@@ -140,42 +142,42 @@ namespace Topics.View
         private static void ViewAllTopics(StorageManager storageManager)
         {
             List<TopicForSubjects> topicsList = storageManager.AllTopics;
-            consoleView.DisplayTopics(topicsList);
+            myconsoleView.DisplayTopics(topicsList);
         }
         private static void UpdateTopicsName()
         {
-            consoleView.DisplayMessage("enter topic id to update:");
-            int topicId = consoleView.GetIntInput();
-            consoleView.DisplayMessage("Enter new topic name:");
-            string TopicName = consoleView.GetInput("Topic Name: ");
+            myconsoleView.DisplayMessage("enter topic id to update:");
+            int topicId = myconsoleView.GetIntInput();
+            myconsoleView.DisplayMessage("Enter new topic name:");
+            string TopicName = myconsoleView.GetInput("Topic Name: ");
             int rowsAffected = storageManager.UpdateTopic(topicId, TopicName);
-            consoleView.DisplayMessage($"Rows affected: {rowsAffected}");
+            myconsoleView.DisplayMessage($"Rows affected: {rowsAffected}");
         }
         private static void InserNewTopics()
         {
-            consoleView.DisplayMessage("Enter the new topic name:");
-            string topicName = consoleView.GetInput("Enter topic name: ");
+            myconsoleView.DisplayMessage("Enter the new topic name:");
+            string topicName = myconsoleView.GetInput("Enter topic name: ");
             int generatedId = storageManager.InsertTopic(topicName);
-            consoleView.DisplayMessage($"Topic inserted. Generated ID: {generatedId}");
+            myconsoleView.DisplayMessage($"Topic inserted. Generated ID: {generatedId}");
         }
 
 
         private static void DeleteTopicsByName()
         {
             int rowsAffected;
-            consoleView.DisplayMessage("Enter the name of the topic to delete:");
-            string topicName = consoleView.GetInput("Topic name: ");
+            myconsoleView.DisplayMessage("Enter the name of the topic to delete:");
+            string topicName = myconsoleView.GetInput("Topic name: ");
 
             try
             {
                 rowsAffected = storageManager.DeleteTopicByName(topicName);
                 if (rowsAffected > 0)
                 {
-                    consoleView.DisplayMessage($"Rows affected: {rowsAffected}");
+                    myconsoleView.DisplayMessage($"Rows affected: {rowsAffected}");
                 }
                 else
                 {
-                    consoleView.DisplayMessage($"No topic found with that name '{topicName}'.");
+                    myconsoleView.DisplayMessage($"No topic found with that name '{topicName}'.");
                 }
 
             }
@@ -183,20 +185,20 @@ namespace Topics.View
             {
                 if (ex.Number == 547) // FK violation
                 {
-                    consoleView.DisplayMessage("Cannot delete topic because it is referenced by existing products.");
+                    myconsoleView.DisplayMessage("Cannot delete topic because it is referenced by existing products.");
                 }
                 else
                 {
-                    consoleView.DisplayMessage($"SQL Error occurred while deleting topic: {ex.Message}");
+                    myconsoleView.DisplayMessage($"SQL Error occurred while deleting topic: {ex.Message}");
                 }
             }
             catch (DbException ex)
             {
-                consoleView.DisplayMessage($"Database error occurred while deleting topic: {ex.Message}");
+                myconsoleView.DisplayMessage($"Database error occurred while deleting topic: {ex.Message}");
             }
             catch (Exception ex)
             {
-                consoleView.DisplayMessage($"Error occurred while deleting topic: {ex.Message}");
+                myconsoleView.DisplayMessage($"Error occurred while deleting topic: {ex.Message}");
 
                 Console.ReadLine();
             }
@@ -205,177 +207,177 @@ namespace Topics.View
         private static void ViewAllStudents()
         {
             List<Students> studentsList = storageManager.AllStudents;
-            consoleView.DisplayStudents(studentsList);
+            myconsoleView.DisplayStudents(studentsList);
         }
         private static void UpdateStudentsByName()
         {
-            consoleView.DisplayMessage("Enter student id to update:");
-            int studentId = consoleView.GetIntInput();
-            consoleView.DisplayMessage("Enter new student name:");
-            string studentName = consoleView.GetInput("Student Name: ");
+            myconsoleView.DisplayMessage("Enter student id to update:");
+            int studentId = myconsoleView.GetIntInput();
+            myconsoleView.DisplayMessage("Enter new student name:");
+            string studentName = myconsoleView.GetInput("Student Name: ");
             int rowsAffected = storageManager.UpdateStudent(studentId, studentName);
-            consoleView.DisplayMessage($"Rows affected: {rowsAffected}");
+            myconsoleView.DisplayMessage($"Rows affected: {rowsAffected}");
         }
         private static void InsertNewStudents()
         {
-            consoleView.DisplayMessage("Enter the new student name:");
-            string studentName = consoleView.GetInput("Enter student name: ");
+            myconsoleView.DisplayMessage("Enter the new student name:");
+            string studentName = myconsoleView.GetInput("Enter student name: ");
             int generatedId = storageManager.InsertStudent(studentName);
-            consoleView.DisplayMessage($"Student inserted. Generated ID: {generatedId}");
+            myconsoleView.DisplayMessage($"Student inserted. Generated ID: {generatedId}");
         }
         private static void DeleteStudentsByName()
         {
             int rowsAffected;
-            consoleView.DisplayMessage("Enter the name of the student to delete:");
-            string studentName = consoleView.GetInput("Student name: ");
+            myconsoleView.DisplayMessage("Enter the name of the student to delete:");
+            string studentName = myconsoleView.GetInput("Student name: ");
             try
             {
                 rowsAffected = storageManager.DeleteStudentByName(studentName);
                 if (rowsAffected > 0)
                 {
-                    consoleView.DisplayMessage($"Rows affected: {rowsAffected}");
+                    myconsoleView.DisplayMessage($"Rows affected: {rowsAffected}");
                 }
                 else
                 {
-                    consoleView.DisplayMessage($"No student found with that name '{studentName}'.");
+                    myconsoleView.DisplayMessage($"No student found with that name '{studentName}'.");
                 }
             }
             catch (SqlException ex)
             {
                 if (ex.Number == 547) // FK violation
                 {
-                    consoleView.DisplayMessage("Cannot delete student because it is referenced by existing products.");
+                    myconsoleView.DisplayMessage("Cannot delete student because it is referenced by existing products.");
                 }
                 else
                 {
-                    consoleView.DisplayMessage($"SQL Error occurred while deleting student: {ex.Message}");
+                    myconsoleView.DisplayMessage($"SQL Error occurred while deleting student: {ex.Message}");
                 }
             }
             catch (DbException ex)
             {
-                consoleView.DisplayMessage($"Database error occurred while deleting student: {ex.Message}");
+                myconsoleView.DisplayMessage($"Database error occurred while deleting student: {ex.Message}");
             }
             catch (Exception ex)
             {
-                consoleView.DisplayMessage($"Error occurred while deleting student: {ex.Message}");
+                myconsoleView.DisplayMessage($"Error occurred while deleting student: {ex.Message}");
                 Console.ReadLine();
             }
         }
         private static void ViewAllTeachers()
         {
             List<Teachers> teachersList = storageManager.AllTeachers;
-            consoleView.DisplayTeachers(teachersList);
+            myconsoleView.DisplayTeachers(teachersList);
         }
         private static void UpdateTeachers()
         {
-            consoleView.DisplayMessage("Enter teacher id to update:");
-            int teacherId = consoleView.GetIntInput();
-            consoleView.DisplayMessage("Enter new teacher name:");
-            string teacherName = consoleView.GetInput("Teacher Name: ");
+            myconsoleView.DisplayMessage("Enter teacher id to update:");
+            int teacherId = myconsoleView.GetIntInput();
+            myconsoleView.DisplayMessage("Enter new teacher name:");
+            string teacherName = myconsoleView.GetInput("Teacher Name: ");
             int rowsAffected = storageManager.UpdateTeacher(teacherId, teacherName);
-            consoleView.DisplayMessage($"Rows affected: {rowsAffected}");
+            myconsoleView.DisplayMessage($"Rows affected: {rowsAffected}");
         }
         private static void InsertTeachers()
         {
-            consoleView.DisplayMessage("Enter the new teacher name:");
-            string teacherName = consoleView.GetInput("Enter teacher name: ");
+            myconsoleView.DisplayMessage("Enter the new teacher name:");
+            string teacherName = myconsoleView.GetInput("Enter teacher name: ");
             int generatedId = storageManager.InsertTeacher(teacherName);
-            consoleView.DisplayMessage($"Teacher inserted. Generated ID: {generatedId}");
+            myconsoleView.DisplayMessage($"Teacher inserted. Generated ID: {generatedId}");
         }
         private static void DeleteTeachers()
         {
             int rowsAffected;
-            consoleView.DisplayMessage("Enter the name of the teacher to delete:");
-            string teacherName = consoleView.GetInput("Teacher name: ");
+            myconsoleView.DisplayMessage("Enter the name of the teacher to delete:");
+            string teacherName = myconsoleView.GetInput("Teacher name: ");
             try
             {
                 rowsAffected = storageManager.DeleteTeacherByName(teacherName);
                 if (rowsAffected > 0)
                 {
-                    consoleView.DisplayMessage($"Rows affected: {rowsAffected}");
+                    myconsoleView.DisplayMessage($"Rows affected: {rowsAffected}");
                 }
                 else
                 {
-                    consoleView.DisplayMessage($"No teacher found with that name '{teacherName}'.");
+                    myconsoleView.DisplayMessage($"No teacher found with that name '{teacherName}'.");
                 }
             }
             catch (SqlException ex)
             {
                 if (ex.Number == 547) // FK violation
                 {
-                    consoleView.DisplayMessage("Cannot delete teacher because it is referenced by existing products.");
+                    myconsoleView.DisplayMessage("Cannot delete teacher because it is referenced by existing products.");
                 }
                 else
                 {
-                    consoleView.DisplayMessage($"SQL Error occurred while deleting teacher: {ex.Message}");
+                    myconsoleView.DisplayMessage($"SQL Error occurred while deleting teacher: {ex.Message}");
                 }
             }
             catch (DbException ex)
             {
-                consoleView.DisplayMessage($"Database error occurred while deleting teacher: {ex.Message}");
+                myconsoleView.DisplayMessage($"Database error occurred while deleting teacher: {ex.Message}");
             }
             catch (Exception ex)
             {
-                consoleView.DisplayMessage($"Error occurred while deleting teacher: {ex.Message}");
+                myconsoleView.DisplayMessage($"Error occurred while deleting teacher: {ex.Message}");
                 Console.ReadLine();
             }
         }
         private static void ViewAllSubjects()
         {
             List<Subjects> subjectsList = storageManager.AllSubjects;
-            consoleView.DisplaySubjects(subjectsList);
+            myconsoleView.DisplaySubjects(subjectsList);
         }
         private static void UpdateSubjects()
         {
-            consoleView.DisplayMessage("Enter subject id to update:");
-            int subjectId = consoleView.GetIntInput();
-            consoleView.DisplayMessage("Enter new subject name:");
-            string subjectName = consoleView.GetInput("Subject Name: ");
+            myconsoleView.DisplayMessage("Enter subject id to update:");
+            int subjectId = myconsoleView.GetIntInput();
+            myconsoleView.DisplayMessage("Enter new subject name:");
+            string subjectName = myconsoleView.GetInput("Subject Name: ");
             int rowsAffected = storageManager.UpdateSubject(subjectId, subjectName);
-            consoleView.DisplayMessage($"Rows affected: {rowsAffected}");
+            myconsoleView.DisplayMessage($"Rows affected: {rowsAffected}");
         }
         private static void InsertSubjects()
         {
-            consoleView.DisplayMessage("Enter the new subject name:");
-            string subjectName = consoleView.GetInput("Enter subject name: ");
+            myconsoleView.DisplayMessage("Enter the new subject name:");
+            string subjectName = myconsoleView.GetInput("Enter subject name: ");
             int generatedId = storageManager.InsertSubject(subjectName);
-            consoleView.DisplayMessage($"Subject inserted. Generated ID: {generatedId}");
+            myconsoleView.DisplayMessage($"Subject inserted. Generated ID: {generatedId}");
         }
         private static void DeleteSubjects()
         {
             int rowsAffected;
-            consoleView.DisplayMessage("Enter the name of the subject to delete:");
-            string subjectName = consoleView.GetInput("Subject name: ");
+            myconsoleView.DisplayMessage("Enter the name of the subject to delete:");
+            string subjectName = myconsoleView.GetInput("Subject name: ");
             try
             {
                 rowsAffected = storageManager.DeleteSubjectByName(subjectName);
                 if (rowsAffected > 0)
                 {
-                    consoleView.DisplayMessage($"Rows affected: {rowsAffected}");
+                    myconsoleView.DisplayMessage($"Rows affected: {rowsAffected}");
                 }
                 else
                 {
-                    consoleView.DisplayMessage($"No subject found with that name '{subjectName}'.");
+                    myconsoleView.DisplayMessage($"No subject found with that name '{subjectName}'.");
                 }
             }
             catch (SqlException ex)
             {
                 if (ex.Number == 547) // FK violation
                 {
-                    consoleView.DisplayMessage("Cannot delete subject because it is referenced by existing products.");
+                    myconsoleView.DisplayMessage("Cannot delete subject because it is referenced by existing products.");
                 }
                 else
                 {
-                    consoleView.DisplayMessage($"SQL Error occurred while deleting subject: {ex.Message}");
+                    myconsoleView.DisplayMessage($"SQL Error occurred while deleting subject: {ex.Message}");
                 }
             }
             catch (DbException ex)
             {
-                consoleView.DisplayMessage($"Database error occurred while deleting subject: {ex.Message}");
+                myconsoleView.DisplayMessage($"Database error occurred while deleting subject: {ex.Message}");
             }
             catch (Exception ex)
             {
-                consoleView.DisplayMessage($"Error occurred while deleting subject: {ex.Message}");
+                myconsoleView.DisplayMessage($"Error occurred while deleting subject: {ex.Message}");
                 Console.ReadLine();
             }
         }
