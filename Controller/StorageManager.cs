@@ -13,6 +13,8 @@ namespace Topics.Controller
     public class StorageManager // This is a class that shows I have created a class that called storagemanager.
     {
         private SqlConnection conn;// It creates a private field called conn of type SqlConnection, which will be used to establish a connection to the database.
+
+      
         public StorageManager(string connectionString)// This is a constructor for the StorageManager class that takes a connection string as a parameter.
         {
             try//This is a try block that attempts to create a new SqlConnection object using the provided connection string and open the connection.
@@ -103,9 +105,9 @@ namespace Topics.Controller
 
         }
 
-        public List<TopicForSubjects> GetAllTopics()
+        public List<Model.TopicForSubjects> GetAllTopics()
         {
-           List<TopicForSubjects> topicsList = new List<TopicForSubjects>();
+            List<Model.TopicForSubjects> topicsList = new List<Model.TopicForSubjects>();
            string query = "SELECT * FROM Topics";
            try
            {
@@ -115,7 +117,7 @@ namespace Topics.Controller
                    {
                         while (reader.Read())
                         {
-                            TopicForSubjects topic = new TopicForSubjects()
+                            Model.TopicForSubjects topic = new Model.TopicForSubjects()
                             {
                                 topicName = reader.GetString(1),
                                 topicLevel = reader.GetInt32(2),

@@ -14,24 +14,24 @@ namespace Topics.View
 {
     public class Progaram
     {
-        public static StorageManager storagemanager;
+        public static StorageManager storageManager;
         public static ConsoleView consoleView;
         static void Main(string[] args)
         {
             string connectionString = "Data Source=DESKTOP-0F7J9G3;Initial Catalog=Topics;Integrated Security=True";
-            storagemanager = new StorageManager(connectionString);
+            storageManager = new StorageManager(connectionString);
             consoleView = new ConsoleView();
             bool exit = false;
             while (!exit)
             {
                 // Topics menu
                 consoleView.DisplayTopicsMenu();
-                string choice = consoleView.GetInput("Select an option: ");
+                string choice = consoleView.GetInput();
 
                 switch (choice)
                 {
                     case "1":
-                        ViewAllTopics();
+                        ViewAllTopics(storageManager);
                         break;
                     case "2":
                         UpdateTopicsName();
@@ -135,28 +135,27 @@ namespace Topics.View
                 }
             } // end while
 
-            storagemanager.CloseConnection();
+            storageManager.CloseConnection();
         }
-        private static void ViewAllTopics()
+        private static void ViewAllTopics(StorageManager storageManager)
         {
-            List<TopicsForSubjects> topicsList = storagemanager.GetAllTopics;
+            List<TopicForSubjects> topicsList = storageManager.AllTopics;
             consoleView.DisplayTopics(topicsList);
         }
-
         private static void UpdateTopicsName()
         {
             consoleView.DisplayMessage("enter topic id to update:");
             int topicId = consoleView.GetIntInput();
             consoleView.DisplayMessage("Enter new topic name:");
             string TopicName = consoleView.GetInput("Topic Name: ");
-            int rowsAffected = storagemanager.UpdateTopic(topicId, TopicName);
+            int rowsAffected = storageManager.UpdateTopic(topicId, TopicName);
             consoleView.DisplayMessage($"Rows affected: {rowsAffected}");
         }
         private static void InserNewTopics()
         {
             consoleView.DisplayMessage("Enter the new topic name:");
             string topicName = consoleView.GetInput("Enter topic name: ");
-            int generatedId = storagemanager.InsertTopic(topicName);
+            int generatedId = storageManager.InsertTopic(topicName);
             consoleView.DisplayMessage($"Topic inserted. Generated ID: {generatedId}");
         }
 
@@ -169,7 +168,7 @@ namespace Topics.View
 
             try
             {
-                rowsAffected = storagemanager.DeleteTopicByName(topicName);
+                rowsAffected = storageManager.DeleteTopicByName(topicName);
                 if (rowsAffected > 0)
                 {
                     consoleView.DisplayMessage($"Rows affected: {rowsAffected}");
@@ -205,7 +204,7 @@ namespace Topics.View
         }
         private static void ViewAllStudents()
         {
-            List<Students> studentsList = storagemanager.AllStudents;
+            List<Students> studentsList = storageManager.AllStudents;
             consoleView.DisplayStudents(studentsList);
         }
         private static void UpdateStudentsByName()
@@ -214,14 +213,14 @@ namespace Topics.View
             int studentId = consoleView.GetIntInput();
             consoleView.DisplayMessage("Enter new student name:");
             string studentName = consoleView.GetInput("Student Name: ");
-            int rowsAffected = storagemanager.UpdateStudent(studentId, studentName);
+            int rowsAffected = storageManager.UpdateStudent(studentId, studentName);
             consoleView.DisplayMessage($"Rows affected: {rowsAffected}");
         }
         private static void InsertNewStudents()
         {
             consoleView.DisplayMessage("Enter the new student name:");
             string studentName = consoleView.GetInput("Enter student name: ");
-            int generatedId = storagemanager.InsertStudent(studentName);
+            int generatedId = storageManager.InsertStudent(studentName);
             consoleView.DisplayMessage($"Student inserted. Generated ID: {generatedId}");
         }
         private static void DeleteStudentsByName()
@@ -231,7 +230,7 @@ namespace Topics.View
             string studentName = consoleView.GetInput("Student name: ");
             try
             {
-                rowsAffected = storagemanager.DeleteStudentByName(studentName);
+                rowsAffected = storageManager.DeleteStudentByName(studentName);
                 if (rowsAffected > 0)
                 {
                     consoleView.DisplayMessage($"Rows affected: {rowsAffected}");
@@ -264,7 +263,7 @@ namespace Topics.View
         }
         private static void ViewAllTeachers()
         {
-            List<Teachers> teachersList = storagemanager.AllTeachers;
+            List<Teachers> teachersList = storageManager.AllTeachers;
             consoleView.DisplayTeachers(teachersList);
         }
         private static void UpdateTeachers()
@@ -273,14 +272,14 @@ namespace Topics.View
             int teacherId = consoleView.GetIntInput();
             consoleView.DisplayMessage("Enter new teacher name:");
             string teacherName = consoleView.GetInput("Teacher Name: ");
-            int rowsAffected = storagemanager.UpdateTeacher(teacherId, teacherName);
+            int rowsAffected = storageManager.UpdateTeacher(teacherId, teacherName);
             consoleView.DisplayMessage($"Rows affected: {rowsAffected}");
         }
         private static void InsertTeachers()
         {
             consoleView.DisplayMessage("Enter the new teacher name:");
             string teacherName = consoleView.GetInput("Enter teacher name: ");
-            int generatedId = storagemanager.InsertTeacher(teacherName);
+            int generatedId = storageManager.InsertTeacher(teacherName);
             consoleView.DisplayMessage($"Teacher inserted. Generated ID: {generatedId}");
         }
         private static void DeleteTeachers()
@@ -290,7 +289,7 @@ namespace Topics.View
             string teacherName = consoleView.GetInput("Teacher name: ");
             try
             {
-                rowsAffected = storagemanager.DeleteTeacherByName(teacherName);
+                rowsAffected = storageManager.DeleteTeacherByName(teacherName);
                 if (rowsAffected > 0)
                 {
                     consoleView.DisplayMessage($"Rows affected: {rowsAffected}");
@@ -323,7 +322,7 @@ namespace Topics.View
         }
         private static void ViewAllSubjects()
         {
-            List<Subjects> subjectsList = storagemanager.AllSubjects;
+            List<Subjects> subjectsList = storageManager.AllSubjects;
             consoleView.DisplaySubjects(subjectsList);
         }
         private static void UpdateSubjects()
@@ -332,14 +331,14 @@ namespace Topics.View
             int subjectId = consoleView.GetIntInput();
             consoleView.DisplayMessage("Enter new subject name:");
             string subjectName = consoleView.GetInput("Subject Name: ");
-            int rowsAffected = storagemanager.UpdateSubject(subjectId, subjectName);
+            int rowsAffected = storageManager.UpdateSubject(subjectId, subjectName);
             consoleView.DisplayMessage($"Rows affected: {rowsAffected}");
         }
         private static void InsertSubjects()
         {
             consoleView.DisplayMessage("Enter the new subject name:");
             string subjectName = consoleView.GetInput("Enter subject name: ");
-            int generatedId = storagemanager.InsertSubject(subjectName);
+            int generatedId = storageManager.InsertSubject(subjectName);
             consoleView.DisplayMessage($"Subject inserted. Generated ID: {generatedId}");
         }
         private static void DeleteSubjects()
@@ -349,7 +348,7 @@ namespace Topics.View
             string subjectName = consoleView.GetInput("Subject name: ");
             try
             {
-                rowsAffected = storagemanager.DeleteSubjectByName(subjectName);
+                rowsAffected = storageManager.DeleteSubjectByName(subjectName);
                 if (rowsAffected > 0)
                 {
                     consoleView.DisplayMessage($"Rows affected: {rowsAffected}");

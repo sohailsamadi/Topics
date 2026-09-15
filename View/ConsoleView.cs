@@ -49,17 +49,16 @@ namespace Topics.View
             Console.WriteLine("5 Exit");
             Console.WriteLine("Select an option:");
         }
-        public void DisplayTopics(List<TopicsForSubjects> topicsList)
+        public void DisplayTopics(List<TopicForSubjects> topicslist)
         {
-            Console.WriteLine("Topics List:");
-            foreach (TopicsForSubjects topicobject in topicsList)
+            foreach (TopicForSubjects topic in topicslist)
             {
-                Console.WriteLine($"Name: {topicobject.topicName}, Level:" +
-                    $" {topicobject.topicLevel}, Description: {topicobject.topicDescription}," +
-                    $" Subject: {topicobject.topicSubject}, Pages: {topicobject.topicPages}");
+                Console.WriteLine($"Name: {topic.topicName}, Level: {topic.topicLevel}, Description: {topic.topicDescription}," +
+                    $" Subject: {topic.topicSubject}, Pages: {topic.topicPages}");
             }
-        
+
         }
+
         public void DisplayStudents(List<Students> studentsList)
         {
             Console.WriteLine("Students List:");
@@ -90,18 +89,6 @@ namespace Topics.View
                 Console.WriteLine($"ID: {subject.SubjectId}, Name: {subject.SubjectName}," +
                     $" Description: {subject.SubjectDescription}, Year Level: {subject.SubjectYearLevel}");
             }
-        }
-        public  void DisplayMessage(string message)
-        {
-            Console.WriteLine(message);
-        }
-        public string GetInput(string prompt)
-        {
-            return Console.ReadLine();
-        }
-        public int GetIntInput()
-        {
-            return int.Parse(Console.ReadLine());
         }
 
     }

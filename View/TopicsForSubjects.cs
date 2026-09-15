@@ -1,13 +1,13 @@
 ﻿namespace Topics.View
 {
-    public class TopicsForSubjects
+    public class TopicForSubjects
     {
         public string topicName;
         public  string topicLevel;
         public  string topicDescription;
         public string topicSubject;
         public int topicPages;
-        public TopicsForSubjects(string topicName,string topicLevel, 
+        public TopicForSubjects(string topicName,string topicLevel, 
             string topicDescription, string topicSubject, int topicPages)
         {
             this.topicName = topicName;
