@@ -49,9 +49,9 @@ namespace Topics.View
             Console.WriteLine("5 Exit");
             Console.WriteLine("Select an option:");
         }
-        public void DisplayTopics(List<TopicForSubjects> topicslist)
+        public void DisplayTopics(List<Model.TopicForSubjects> topicslist)
         {
-            foreach (TopicForSubjects topic in topicslist)
+            foreach (Model.TopicForSubjects topic in topicslist)
             {
                 Console.WriteLine($"Name: {topic.topicName}, Level: {topic.topicLevel}, Description: {topic.topicDescription}," +
                     $" Subject: {topic.topicSubject}, Pages: {topic.topicPages}");
@@ -98,8 +98,13 @@ namespace Topics.View
         }
 
         public string GetInput()
-        {
+        { 
+            
             return Console.ReadLine();
+        }
+        public int GetIntInput()
+        {
+            return int.Parse(Console.ReadLine());
         }
 
     }

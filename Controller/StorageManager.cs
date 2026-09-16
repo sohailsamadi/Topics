@@ -132,15 +132,72 @@ namespace Topics.Controller
                 }
            }
            
+           catch (SqlException ex)
+           {
+                Console.WriteLine($"SQL Error: {ex.Message}");
+           }
+           catch (Exception ex)
+           {
+                Console.WriteLine($"Error retrieving topics: {ex.Message}");
+           }
+           return topicsList;
+        }
+        public int UpdateTopic(int topicId, string newTopicName , string newTopicDescription, int newTopicLevel, string newTopicSubject, int newTopicPages)
+        {
+            string query = "UPDATE Topics SET topicName = @newTopicName, topicDescription = @newTopicDescription, topicLevel = @newTopicLevel, topicSubject = @newTopicSubject, topicPages = @newTopicPages WHERE topicId = @topicId";
+            try
+            {
+                using (SqlCommand command = new SqlCommand(query, conn))
+                {
+                    command.Parameters.AddWithValue("@newTopicName", newTopicName);
+                    command.Parameters.AddWithValue("@newTopicDescription", newTopicDescription);
+                    command.Parameters.AddWithValue("@newTopicLevel", newTopicLevel);
+                    command.Parameters.AddWithValue("@newTopicSubject", newTopicSubject);
+                    command.Parameters.AddWithValue("@newTopicPages", newTopicPages);
+                    command.Parameters.AddWithValue("@topicId", topicId);
+                    int rowsAffected = command.ExecuteNonQuery();
+                    return rowsAffected;
+                }
+            }
             catch (SqlException ex)
             {
                 Console.WriteLine($"SQL Error: {ex.Message}");
+                return 0;
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error retrieving topics: {ex.Message}");
+                Console.WriteLine($"Error updating topic: {ex.Message}");
+                return 0;
             }
-            return topicsList;
+        }
+        public int Insert (string topicName.,string description, int topicLevel, string topicSubject, int topicPages)
+        {
+            string query = "INSERT INTO Topics (topicName, topicDescription, topicLevel, topicSubject, topicPages) " +
+                           "VALUES (@topicName, @topicDescription, @topicLevel, @topicSubject, @topicPages); " +
+                           "SELECT SCOPE_IDENTITY();"; // This query inserts a new topic into the Topics table and retrieves the generated ID.
+            try
+            {
+                using (SqlCommand command = new SqlCommand(query, conn))
+                {
+                    command.Parameters.AddWithValue("@topicName", topicName);
+                    command.Parameters.AddWithValue("@topicDescription", description);
+                    command.Parameters.AddWithValue("@topicLevel", topicLevel);
+                    command.Parameters.AddWithValue("@topicSubject", topicSubject);
+                    command.Parameters.AddWithValue("@topicPages", topicPages);
+                    object result = command.ExecuteScalar(); // ExecuteScalar is used to retrieve the generated ID.
+                    return Convert.ToInt32(result); // Convert the result to an integer and return it.
+                }
+            }
+            catch (SqlException ex)
+            {
+                Console.WriteLine($"SQL Error: {ex.Message}");
+                return -1; // Return -1 to indicate an error occurred during insertion.
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error inserting topic: {ex.Message}");
+                return -1; // Return -1 to indicate an error occurred during insertion.
+            }
         }
         public List<Teachers> GetAllTeachers()// this method retrieves all teachers from the database and returns a list of Teachers objects
         {

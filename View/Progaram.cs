@@ -113,7 +113,8 @@ namespace Topics.View
 
                 // Subjects menu
                 myconsoleView.DisplaySubjectsMenu();
-                string choice3 = myconsoleView.GetInput("Select an option: ");
+                myconsoleView.DisplayMessage("Select an option: ");
+                string choice3 = myconsoleView.GetInput();
                 switch (choice3)
                 {
                     case "1":
@@ -141,7 +142,7 @@ namespace Topics.View
         }
         private static void ViewAllTopics(StorageManager storageManager)
         {
-            List<TopicForSubjects> topicsList = storageManager.AllTopics;
+            List<Model.TopicForSubjects> topicsList = storageManager.GetAllTopics();
             myconsoleView.DisplayTopics(topicsList);
         }
         private static void UpdateTopicsName()
@@ -149,14 +150,22 @@ namespace Topics.View
             myconsoleView.DisplayMessage("enter topic id to update:");
             int topicId = myconsoleView.GetIntInput();
             myconsoleView.DisplayMessage("Enter new topic name:");
-            string TopicName = myconsoleView.GetInput("Topic Name: ");
-            int rowsAffected = storageManager.UpdateTopic(topicId, TopicName);
+            string TopicName = myconsoleView.GetInput();
+            myconsoleView.DisplayMessage("Enter new topic description:");
+            string TopicDescription = myconsoleView.GetInput();
+            myconsoleView.DisplayMessage("Enter new topic level:");
+            int TopicLevel = myconsoleView.GetIntInput();
+            myconsoleView.DisplayMessage("Enter new topic subject:");
+            string TopicSubject = myconsoleView.GetInput();
+            myconsoleView.DisplayMessage("Enter new topic pages:");
+            int TopicPages = myconsoleView.GetIntInput();
+            int rowsAffected = storageManager.UpdateTopic(topicId, TopicName, TopicDescription, TopicLevel, TopicSubject, TopicPages);
             myconsoleView.DisplayMessage($"Rows affected: {rowsAffected}");
         }
         private static void InserNewTopics()
         {
             myconsoleView.DisplayMessage("Enter the new topic name:");
-            string topicName = myconsoleView.GetInput("Enter topic name: ");
+            string topicName = myconsoleView.GetInput();
             int generatedId = storageManager.InsertTopic(topicName);
             myconsoleView.DisplayMessage($"Topic inserted. Generated ID: {generatedId}");
         }
