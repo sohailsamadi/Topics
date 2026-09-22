@@ -71,7 +71,7 @@ namespace Topics.View
                         InsertNewStudents();
                         break;
                     case "4":
-                        DeleteStudentsByName();
+                        DeleteStudent();
                         break;
                     case "5":
                         exit = true;
@@ -166,7 +166,15 @@ namespace Topics.View
         {
             myconsoleView.DisplayMessage("Enter the new topic name:");
             string topicName = myconsoleView.GetInput();
-            int generatedId = storageManager.InsertTopic(topicName);
+            myconsoleView.DisplayMessage("Enter topic description:");
+            string description = myconsoleView.GetInput();
+            myconsoleView.DisplayMessage("Enter topic level:");
+            int topicLevel = myconsoleView.GetIntInput();
+            myconsoleView.DisplayMessage("Enter topic subject:");
+            string topicSubject = myconsoleView.GetInput();
+            myconsoleView.DisplayMessage("Enter topic pages:");
+            int topicPages = myconsoleView.GetIntInput();
+            int generatedId = storageManager.InsertTopic(topicName, description, topicLevel, topicSubject, topicPages);
             myconsoleView.DisplayMessage($"Topic inserted. Generated ID: {generatedId}");
         }
 
@@ -175,26 +183,35 @@ namespace Topics.View
         {
             int rowsAffected;
             myconsoleView.DisplayMessage("Enter the name of the topic to delete:");
-            string topicName = myconsoleView.GetInput("Topic name: ");
+            string topicName = myconsoleView.GetInput();            
+
+            // collect the additional parameters required by StorageManager.DeleteTopic
+            myconsoleView.DisplayMessage("Enter topic description:");
+            string topicDescription = myconsoleView.GetInput();
+            myconsoleView.DisplayMessage("Enter topic level:");
+            int topicLevel = myconsoleView.GetIntInput();
+            myconsoleView.DisplayMessage("Enter topic subject:");
+            string topicSubject = myconsoleView.GetInput();
+            myconsoleView.DisplayMessage("Enter topic pages:");
+            int topicPages = myconsoleView.GetIntInput();
 
             try
             {
-                rowsAffected = storageManager.DeleteTopicByName(topicName);
+                rowsAffected = storageManager.DeleteTopic(topicName, topicDescription, topicLevel, topicSubject, topicPages);
                 if (rowsAffected > 0)
                 {
                     myconsoleView.DisplayMessage($"Rows affected: {rowsAffected}");
                 }
                 else
                 {
-                    myconsoleView.DisplayMessage($"No topic found with that name '{topicName}'.");
+                    myconsoleView.DisplayMessage($"No topic found matching the provided details.");
                 }
-
             }
             catch (SqlException ex)
             {
                 if (ex.Number == 547) // FK violation
                 {
-                    myconsoleView.DisplayMessage("Cannot delete topic because it is referenced by existing products.");
+                    myconsoleView.DisplayMessage("Cannot delete topic because it is referenced by existing records.");
                 }
                 else
                 {
@@ -208,47 +225,121 @@ namespace Topics.View
             catch (Exception ex)
             {
                 myconsoleView.DisplayMessage($"Error occurred while deleting topic: {ex.Message}");
-
                 Console.ReadLine();
             }
 
         }
         private static void ViewAllStudents()
         {
-            List<Students> studentsList = storageManager.AllStudents;
+            List<Students> studentsList = storageManager.GetAllStudents();  
             myconsoleView.DisplayStudents(studentsList);
         }
         private static void UpdateStudentsByName()
         {
             myconsoleView.DisplayMessage("Enter student id to update:");
             int studentId = myconsoleView.GetIntInput();
-            myconsoleView.DisplayMessage("Enter new student name:");
-            string studentName = myconsoleView.GetInput("Student Name: ");
-            int rowsAffected = storageManager.UpdateStudent(studentId, studentName);
+            myconsoleView.DisplayMessage("Enter new student first name:");
+            string firstName = myconsoleView.GetInput();
+            myconsoleView.DisplayMessage("Enter new student last name:");
+            string lastName = myconsoleView.GetInput();
+            myconsoleView.DisplayMessage("Enter new student age:");
+            int age = myconsoleView.GetIntInput();
+            myconsoleView.DisplayMessage("Enter new student birth date (yyyy-MM-dd):");
+            string birthInput = myconsoleView.GetInput();
+            if (!DateTime.TryParse(birthInput, out DateTime birthDate))
+            {
+                myconsoleView.DisplayMessage("Invalid date format. Update cancelled.");
+                return;
+            }
+
+            myconsoleView.DisplayMessage("Enter new student gender:");
+            string gender = myconsoleView.GetInput();
+            myconsoleView.DisplayMessage("Enter new student year level:");
+            int yearLevel = myconsoleView.GetIntInput();
+            myconsoleView.DisplayMessage("Enter new student contact number (digits only):");
+            string contactInput = myconsoleView.GetInput();
+            if (!long.TryParse(contactInput, out long contactNumber))
+            {
+                myconsoleView.DisplayMessage("Invalid contact number. Update cancelled.");
+                return;
+            }
+
+            myconsoleView.DisplayMessage("Enter new student email address:");
+            string emailAddress = myconsoleView.GetInput();
+
+            int rowsAffected = storageManager.UpdateStudent(
+                studentId,
+                firstName,
+                lastName,
+                age,
+                birthDate,
+                gender,
+                yearLevel,
+                contactNumber,
+                emailAddress
+            );
+
             myconsoleView.DisplayMessage($"Rows affected: {rowsAffected}");
-        }
+        }  
         private static void InsertNewStudents()
         {
-            myconsoleView.DisplayMessage("Enter the new student name:");
-            string studentName = myconsoleView.GetInput("Enter student name: ");
-            int generatedId = storageManager.InsertStudent(studentName);
+            myconsoleView.DisplayMessage("Enter student's first name:");
+            string firstName = myconsoleView.GetInput();
+            myconsoleView.DisplayMessage("Enter student's last name:");
+            string lastName = myconsoleView.GetInput();
+            myconsoleView.DisplayMessage("Enter student's age:");
+            int age = myconsoleView.GetIntInput();
+            myconsoleView.DisplayMessage("Enter student's birth date (yyyy-MM-dd):");
+            string birthInput = myconsoleView.GetInput();
+            if (!DateTime.TryParse(birthInput, out DateTime birthDate))
+            {
+                myconsoleView.DisplayMessage("Invalid date format. Insert cancelled.");
+                return;
+            }
+
+            myconsoleView.DisplayMessage("Enter student's gender:");
+            string gender = myconsoleView.GetInput();
+            myconsoleView.DisplayMessage("Enter student's year level:");
+            int yearLevel = myconsoleView.GetIntInput();
+            myconsoleView.DisplayMessage("Enter student's contact number (digits only):");
+            string contactInput = myconsoleView.GetInput();
+            if (!long.TryParse(contactInput, out long contactNumber))
+            {
+                myconsoleView.DisplayMessage("Invalid contact number. Insert cancelled.");
+                return;
+            }
+
+            myconsoleView.DisplayMessage("Enter student's email address:");
+            string emailAddress = myconsoleView.GetInput();
+
+            int generatedId = storageManager.InsertStudent(
+                firstName,
+                lastName,
+                age,
+                birthDate,
+                gender,
+                yearLevel,
+                contactNumber,
+                emailAddress
+            );
+
             myconsoleView.DisplayMessage($"Student inserted. Generated ID: {generatedId}");
         }
-        private static void DeleteStudentsByName()
+        private static void DeleteStudent()
         {
             int rowsAffected;
-            myconsoleView.DisplayMessage("Enter the name of the student to delete:");
-            string studentName = myconsoleView.GetInput("Student name: ");
+            myconsoleView.DisplayMessage("Enter the ID of the student to delete:");
+            int studentId = myconsoleView.GetIntInput();
             try
             {
-                rowsAffected = storageManager.DeleteStudentByName(studentName);
+                rowsAffected = storageManager.DeleteStudent(studentId);
                 if (rowsAffected > 0)
                 {
                     myconsoleView.DisplayMessage($"Rows affected: {rowsAffected}");
                 }
                 else
                 {
-                    myconsoleView.DisplayMessage($"No student found with that name '{studentName}'.");
+                    myconsoleView.DisplayMessage($"No student found with that ID '{studentId}'.");
                 }
             }
             catch (SqlException ex)
@@ -274,7 +365,7 @@ namespace Topics.View
         }
         private static void ViewAllTeachers()
         {
-            List<Teachers> teachersList = storageManager.AllTeachers;
+            List<Teachers> teachersList = storageManager.GetAllTeachers();
             myconsoleView.DisplayTeachers(teachersList);
         }
         private static void UpdateTeachers()
@@ -282,14 +373,14 @@ namespace Topics.View
             myconsoleView.DisplayMessage("Enter teacher id to update:");
             int teacherId = myconsoleView.GetIntInput();
             myconsoleView.DisplayMessage("Enter new teacher name:");
-            string teacherName = myconsoleView.GetInput("Teacher Name: ");
+            string teacherName = myconsoleView.GetInput();
             int rowsAffected = storageManager.UpdateTeacher(teacherId, teacherName);
             myconsoleView.DisplayMessage($"Rows affected: {rowsAffected}");
         }
         private static void InsertTeachers()
         {
             myconsoleView.DisplayMessage("Enter the new teacher name:");
-            string teacherName = myconsoleView.GetInput("Enter teacher name: ");
+            string teacherName = myconsoleView.GetInput();
             int generatedId = storageManager.InsertTeacher(teacherName);
             myconsoleView.DisplayMessage($"Teacher inserted. Generated ID: {generatedId}");
         }
@@ -297,7 +388,7 @@ namespace Topics.View
         {
             int rowsAffected;
             myconsoleView.DisplayMessage("Enter the name of the teacher to delete:");
-            string teacherName = myconsoleView.GetInput("Teacher name: ");
+            string teacherName = myconsoleView.GetInput();
             try
             {
                 rowsAffected = storageManager.DeleteTeacherByName(teacherName);
@@ -333,7 +424,7 @@ namespace Topics.View
         }
         private static void ViewAllSubjects()
         {
-            List<Subjects> subjectsList = storageManager.AllSubjects;
+            List<Subjects> subjectsList = storageManager.GetAllSubjects();
             myconsoleView.DisplaySubjects(subjectsList);
         }
         private static void UpdateSubjects()
@@ -341,14 +432,14 @@ namespace Topics.View
             myconsoleView.DisplayMessage("Enter subject id to update:");
             int subjectId = myconsoleView.GetIntInput();
             myconsoleView.DisplayMessage("Enter new subject name:");
-            string subjectName = myconsoleView.GetInput("Subject Name: ");
+            string subjectName = myconsoleView.GetInput();
             int rowsAffected = storageManager.UpdateSubject(subjectId, subjectName);
             myconsoleView.DisplayMessage($"Rows affected: {rowsAffected}");
         }
         private static void InsertSubjects()
         {
             myconsoleView.DisplayMessage("Enter the new subject name:");
-            string subjectName = myconsoleView.GetInput("Enter subject name: ");
+            string subjectName = myconsoleView.GetInput();
             int generatedId = storageManager.InsertSubject(subjectName);
             myconsoleView.DisplayMessage($"Subject inserted. Generated ID: {generatedId}");
         }
@@ -356,7 +447,7 @@ namespace Topics.View
         {
             int rowsAffected;
             myconsoleView.DisplayMessage("Enter the name of the subject to delete:");
-            string subjectName = myconsoleView.GetInput("Subject name: ");
+            string subjectName = myconsoleView.GetInput();
             try
             {
                 rowsAffected = storageManager.DeleteSubjectByName(subjectName);

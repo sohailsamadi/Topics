@@ -104,24 +104,120 @@ namespace Topics.Controller
 
 
         }
-
-        public List<Model.TopicForSubjects> GetAllTopics()
+        public int UpdateStudent(int studentId, string newFirstName, string newLastName, int newAge,
+            DateTime newBirthDate, string newGender, int newYearLevel, long newContactNumber, string newEmailAddress)
         {
-            List<Model.TopicForSubjects> topicsList = new List<Model.TopicForSubjects>();
-           string query = "SELECT * FROM Topics";
-           try
-           {
+            string query = "UPDATE Students SET studentFirstname = @newFirstName, studentLastName" +
+                " = @newLastName, studentAge = @newAge, studentBirthDate = @newBirthDate, studentGender" +
+                " = @newGender, studentYearLevel = @newYearLevel, studentContactNumber = @newContactNumber, studentEmailAddress = @newEmailAddress WHERE studentId = @studentId";
+            try
+            {
                 using (SqlCommand command = new SqlCommand(query, conn))
                 {
-                   using (SqlDataReader reader = command.ExecuteReader())
-                   {
+                    command.Parameters.AddWithValue("@newFirstName", newFirstName);
+                    command.Parameters.AddWithValue("@newLastName", newLastName);
+                    command.Parameters.AddWithValue("@newAge", newAge);
+                    command.Parameters.AddWithValue("@newBirthDate", newBirthDate);
+                    command.Parameters.AddWithValue("@newGender", newGender);
+                    command.Parameters.AddWithValue("@newYearLevel", newYearLevel);
+                    command.Parameters.AddWithValue("@newContactNumber", newContactNumber);
+                    command.Parameters.AddWithValue("@newEmailAddress", newEmailAddress);
+                    command.Parameters.AddWithValue("@studentId", studentId);
+                    int rowsAffected = command.ExecuteNonQuery();
+                    return rowsAffected;
+                }
+            }
+            catch (SqlException ex)
+            {
+                Console.WriteLine($"SQL Error: {ex.Message}");
+                return 0;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error updating student: {ex.Message}");
+                return 0;
+            }
+        }
+        public int InsertStudent(string firstName, string lastName, int age, DateTime birthDate,
+        
+            string gender, int yearLevel, long contactNumber, string emailAddress)
+        {
+            string query = "INSERT INTO Students (studentFirstname, studentLastName, studentAge, studentBirthDate, studentGender, studentYearLevel, studentContactNumber, studentEmailAddress) " +
+                           "VALUES (@firstName, @lastName, @age, @birthDate, @gender, @yearLevel, @contactNumber, @emailAddress); " +
+                           "SELECT SCOPE_IDENTITY();"; // This query inserts a new student into the Students table and retrieves the generated ID.
+            try
+            {
+                using (SqlCommand command = new SqlCommand(query, conn))
+                {
+                    command.Parameters.AddWithValue("@firstName", firstName);
+                    command.Parameters.AddWithValue("@lastName", lastName);
+                    command.Parameters.AddWithValue("@age", age);
+                    command.Parameters.AddWithValue("@birthDate", birthDate);
+                    command.Parameters.AddWithValue("@gender", gender);
+                    command.Parameters.AddWithValue("@yearLevel", yearLevel);
+                    command.Parameters.AddWithValue("@contactNumber", contactNumber);
+                    command.Parameters.AddWithValue("@emailAddress", emailAddress);
+
+                    object result = command.ExecuteScalar();
+                    return Convert.ToInt32(result);
+                }
+            }
+            catch (SqlException ex)
+            {
+                Console.WriteLine($"SQL Error: {ex.Message}");
+                return 0;
+            }
+        }
+        public int DeleteStudent(int studentId, string studentFirtsName, string lastName, int age, DateTime
+            birthDate, string gender, int yearLevel, long contactNumber, string emailAddress)
+        {
+            string query = "DELETE FROM Students WHERE studentId = @studentId";
+            try
+            {
+                using (SqlCommand command = new SqlCommand(query, conn))
+                {
+                    command.Parameters.AddWithValue("@studentId", studentId);
+                    command.Parameters.AddWithValue("@studentFirtsName", studentFirtsName);
+                    command.Parameters.AddWithValue("@lastName", lastName);
+                    command.Parameters.AddWithValue("@age", age);
+                    command.Parameters.AddWithValue("@birthDate", birthDate);
+                    command.Parameters.AddWithValue("@gender", gender);
+                    command.Parameters.AddWithValue("@yearLevel", yearLevel);
+                    command.Parameters.AddWithValue("@contactNumber", contactNumber);
+                    command.Parameters.AddWithValue("@emailAddress", emailAddress);
+                    int rowsAffected = command.ExecuteNonQuery();
+                    return rowsAffected;
+                }
+            }
+            catch (SqlException ex)
+            {
+                Console.WriteLine($"SQL Error: {ex.Message}");
+                return 0;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error deleting student: {ex.Message}");
+                return 0;
+            }
+        }
+        public List<Topics> GetAllTopics()// this method retrieves all topics from the database and returns a list of Topics objects
+        {
+            List<Topics> topicsList = new List<Topics>();
+            string query = "SELECT * FROM Topics";
+            try
+            {
+                using (SqlCommand command = new SqlCommand(query, conn))
+                {
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
                         while (reader.Read())
                         {
-                            Model.TopicForSubjects topic = new Model.TopicForSubjects()
+                            Topics topic = new Topics()
                             {
+                                topicId = reader.GetInt32(0),
                                 topicName = reader.GetString(1),
-                                topicLevel = reader.GetInt32(2),
-                                topicDescription = reader.GetString(3),
+                                topicDescription = reader.GetString(2),
+                                topicLevel = reader.GetInt32(3),
                                 topicSubject = reader.GetString(4),
                                 topicPages = reader.GetInt32(5)
                             };
@@ -130,17 +226,16 @@ namespace Topics.Controller
                         reader.Close();
                     }
                 }
-           }
-           
-           catch (SqlException ex)
-           {
+            }
+            catch (SqlException ex)
+            {
                 Console.WriteLine($"SQL Error: {ex.Message}");
-           }
-           catch (Exception ex)
-           {
+            }
+            catch (Exception ex)
+            {
                 Console.WriteLine($"Error retrieving topics: {ex.Message}");
-           }
-           return topicsList;
+            }
+            return topicsList;
         }
         public int UpdateTopic(int topicId, string newTopicName , string newTopicDescription, int newTopicLevel, string newTopicSubject, int newTopicPages)
         {
@@ -170,7 +265,7 @@ namespace Topics.Controller
                 return 0;
             }
         }
-        public int Insert (string topicName.,string description, int topicLevel, string topicSubject, int topicPages)
+        public int InsertTopic(string topicName, string description, int topicLevel, string topicSubject, int topicPages)
         {
             string query = "INSERT INTO Topics (topicName, topicDescription, topicLevel, topicSubject, topicPages) " +
                            "VALUES (@topicName, @topicDescription, @topicLevel, @topicSubject, @topicPages); " +
@@ -197,6 +292,33 @@ namespace Topics.Controller
             {
                 Console.WriteLine($"Error inserting topic: {ex.Message}");
                 return -1; // Return -1 to indicate an error occurred during insertion.
+            }
+        }
+        public int DeleteTopic(string TopicName, string TopicDescription, int TopicLevel, string TopicSubject, int TopicPages)
+        {
+            string query = "DELETE FROM Topics WHERE topicName = @TopicName AND topicDescription = @TopicDescription AND topicLevel = @TopicLevel AND topicSubject = @TopicSubject AND topicPages = @TopicPages";
+            try
+            {
+                using (SqlCommand command = new SqlCommand(query, conn))
+                {
+                    command.Parameters.AddWithValue("@TopicName", TopicName);
+                    command.Parameters.AddWithValue("@TopicDescription", TopicDescription);
+                    command.Parameters.AddWithValue("@TopicLevel", TopicLevel);
+                    command.Parameters.AddWithValue("@TopicSubject", TopicSubject);
+                    command.Parameters.AddWithValue("@TopicPages", TopicPages);
+                    int rowsAffected = command.ExecuteNonQuery();
+                    return rowsAffected;
+                }
+            }
+            catch (SqlException ex)
+            {
+                Console.WriteLine($"SQL Error: {ex.Message}");
+                return 0;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error deleting topic: {ex.Message}");
+                return 0;
             }
         }
         public List<Teachers> GetAllTeachers()// this method retrieves all teachers from the database and returns a list of Teachers objects
@@ -236,6 +358,93 @@ namespace Topics.Controller
                 Console.WriteLine($"Error retrieving teachers: {ex.Message}");
             }
             return teachersList;
+        }
+        public int UpdateTeacher(int teacherId, string newFirstName, string newLastName, DateTime newBirthdate,
+            string newField, int newContactNumber, string newEmailAddress)
+        {
+            string query = "UPDATE Teachers SET TeacherFirstName = @newFirstName, TeacherLastName = @newLastName," +
+                " TeacherBirthdate = @newBirthdate, TeacherField = @newField, TeacherContactNumber = @newContactNumber, TeacherEmailAddress = @newEmailAddress WHERE TeacherId = @teacherId";
+            try
+            {
+                using (SqlCommand command = new SqlCommand(query, conn))
+                {
+                    command.Parameters.AddWithValue("@newFirstName", newFirstName);
+                    command.Parameters.AddWithValue("@newLastName", newLastName);
+                    command.Parameters.AddWithValue("@newBirthdate", newBirthdate);
+                    command.Parameters.AddWithValue("@newField", newField);
+                    command.Parameters.AddWithValue("@newContactNumber", newContactNumber);
+                    command.Parameters.AddWithValue("@newEmailAddress", newEmailAddress);
+                    command.Parameters.AddWithValue("@teacherId", teacherId);
+                    int rowsAffected = command.ExecuteNonQuery();
+                    return rowsAffected;
+                }
+            }
+            catch (SqlException ex)
+            {
+                Console.WriteLine($"SQL Error: {ex.Message}");
+                return 0;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error updating teacher: {ex.Message}");
+                return 0;
+            }
+        }
+        public int InsertTeacher(string firstName, string lastName, DateTime birthdate, string field,
+            int contactNumber, string emailAddress)
+        {
+            string query = "INSERT INTO Teachers (TeacherFirstName, TeacherLastName, TeacherBirthdate, TeacherField, TeacherContactNumber, TeacherEmailAddress) " +
+                           "VALUES (@firstName, @lastName, @birthdate, @field, @contactNumber, @emailAddress); " +
+                           "SELECT SCOPE_IDENTITY();"; // This query inserts a new teacher into the Teachers table and retrieves the generated ID.
+            try
+            {
+                using (SqlCommand command = new SqlCommand(query, conn))
+                {
+                    command.Parameters.AddWithValue("@firstName", firstName);
+                    command.Parameters.AddWithValue("@lastName", lastName);
+                    command.Parameters.AddWithValue("@birthdate", birthdate);
+                    command.Parameters.AddWithValue("@field", field);
+                    command.Parameters.AddWithValue("@contactNumber", contactNumber);
+                    command.Parameters.AddWithValue("@emailAddress", emailAddress);
+                    object result = command.ExecuteScalar();
+                    return Convert.ToInt32(result);
+                }
+            }
+            catch (SqlException ex)
+            {
+                Console.WriteLine($"SQL Error: {ex.Message}");
+                return 0;
+            }
+        }
+        public int DeleteTeacher(int teacherId, string firstName, string lastName, DateTime birthdate,
+            string field, int contactNumber, string emailAddress)
+        {
+            string query = "DELETE FROM Teachers WHERE TeacherId = @teacherId";
+            try
+            {
+                using (SqlCommand command = new SqlCommand(query, conn))
+                {
+                    command.Parameters.AddWithValue("@teacherId", teacherId);
+                    command.Parameters.AddWithValue("@firstName", firstName);
+                    command.Parameters.AddWithValue("@lastName", lastName);
+                    command.Parameters.AddWithValue("@birthdate", birthdate);
+                    command.Parameters.AddWithValue("@field", field);
+                    command.Parameters.AddWithValue("@contactNumber", contactNumber);
+                    command.Parameters.AddWithValue("@emailAddress", emailAddress);
+                    int rowsAffected = command.ExecuteNonQuery();
+                    return rowsAffected;
+                }
+            }
+            catch (SqlException ex)
+            {
+                Console.WriteLine($"SQL Error: {ex.Message}");
+                return 0;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error deleting teacher: {ex.Message}");
+                return 0;
+            }
         }
         public List<Subjects> GetAllSubjects()
         {
