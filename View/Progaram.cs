@@ -164,6 +164,7 @@ namespace Topics.View
         }
         private static void InserNewTopics()
         {
+            ViewAllTopics(storageManager);
             myconsoleView.DisplayMessage("Enter the new topic name:");
             string topicName = myconsoleView.GetInput();
             myconsoleView.DisplayMessage("Enter topic description:");
@@ -181,6 +182,7 @@ namespace Topics.View
 
         private static void DeleteTopicsByName()
         {
+            ViewAllTopics(storageManager);
             int rowsAffected;
             myconsoleView.DisplayMessage("Enter the name of the topic to delete:");
             string topicName = myconsoleView.GetInput();            
@@ -236,6 +238,7 @@ namespace Topics.View
         }
         private static void UpdateStudentsByName()
         {
+            ViewAllStudents();
             myconsoleView.DisplayMessage("Enter student id to update:");
             int studentId = myconsoleView.GetIntInput();
             myconsoleView.DisplayMessage("Enter new student first name:");
@@ -283,6 +286,7 @@ namespace Topics.View
         }  
         private static void InsertNewStudents()
         {
+            ViewAllStudents();
             myconsoleView.DisplayMessage("Enter student's first name:");
             string firstName = myconsoleView.GetInput();
             myconsoleView.DisplayMessage("Enter student's last name:");
@@ -327,6 +331,7 @@ namespace Topics.View
         }
         private static void DeleteStudent()
         {
+            ViewAllStudents();
             int rowsAffected;
             myconsoleView.DisplayMessage("Enter the ID of the student to delete:");
             int studentId = myconsoleView.GetIntInput();
@@ -401,6 +406,7 @@ namespace Topics.View
         }
         private static void UpdateTeachers()
         {
+            ViewAllTeachers();
             myconsoleView.DisplayMessage("Enter teacher id to update:");
             int teacherId = myconsoleView.GetIntInput();
             myconsoleView.DisplayMessage("Enter new teacher firstname:");
@@ -420,6 +426,7 @@ namespace Topics.View
         }
         private static void InsertTeachers()
         {
+            ViewAllTeachers();
             myconsoleView .DisplayMessage("Enter the new teacher id:");
             int teacherId = myconsoleView.GetIntInput();
             myconsoleView.DisplayMessage("Enter the new teacher firstname:");
@@ -509,6 +516,7 @@ namespace Topics.View
         }
         private static void InsertSubjects()
         {
+            ViewAllSubjects();
             myconsoleView.DisplayMessage("Enter the new subject name:");
             string subjectName = myconsoleView.GetInput();
             myconsoleView.DisplayMessage("Enter the new subject description:");
@@ -520,6 +528,7 @@ namespace Topics.View
         }
         private static void DeleteSubjects()
         {
+            ViewAllSubjects();
             int rowsAffected;
             myconsoleView.DisplayMessage("Enter the name of the subject to delete:");
             string subjectName = myconsoleView.GetInput();

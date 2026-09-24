@@ -104,6 +104,27 @@ namespace Topics.Controller
 
 
         }
+        public int ViewAllStudents()
+        {
+            List<Students> studentsList = GetAllStudents();
+            if (studentsList.Count == 0)
+            {
+                Console.WriteLine("No students found.");
+                return 0;
+            }
+            else
+            {
+                Console.WriteLine("Students List:");
+                foreach (Students student in studentsList)
+                {
+                    Console.WriteLine($"ID: {student.studentId}, First Name: {student.studentFirstname}," +
+                        $" Last Name: {student.studentLastName}, Age: {student.studentAge}, Birth Date: {student.studentBirthDate.ToShortDateString()}," +
+                        $" Gender: {student.studentGender}, Year Level: {student.studentYearLevel}," +
+                        $" Contact Number: {student.studentContactNumber}, Email Address: {student.studentEmailAddress}");
+                }
+                return studentsList.Count;
+            }
+        }
         public int UpdateStudent(int studentId, string newFirstName, string newLastName, int newAge,
             DateTime newBirthDate, string newGender, int newYearLevel, long newContactNumber, string newEmailAddress)
         {
@@ -237,6 +258,25 @@ namespace Topics.Controller
             return topicsList;
 
         }
+        public int ViewAllTopics()
+        {
+            List<Model.TopicForSubjects> topicsList = GetAllTopics();
+            if (topicsList.Count == 0)
+            {
+                Console.WriteLine("No topics found.");
+                return 0;
+            }
+            else
+            {
+                Console.WriteLine("Topics List:");
+                foreach (Model.TopicForSubjects topic in topicsList)
+                {
+                    Console.WriteLine($"Name: {topic.topicName}, Level: {topic.topicLevel}, Description: {topic.topicDescription}," +
+                        $" Subject: {topic.topicSubject}, Pages: {topic.topicPages}");
+                }
+                return topicsList.Count;
+            }
+        }
         public int UpdateTopic(int topicId, string newTopicName , string newTopicDescription, int newTopicLevel, string newTopicSubject, int newTopicPages)
         {
             string query = "UPDATE Topics SET topicName = @newTopicName, topicDescription = @newTopicDescription, topicLevel = @newTopicLevel, topicSubject = @newTopicSubject, topicPages = @newTopicPages WHERE topicId = @topicId";
@@ -359,6 +399,27 @@ namespace Topics.Controller
             }
             return teachersList;
         }
+        public int ViewAllTeachers()
+        {
+            List<Teachers> teachersList = GetAllTeachers();
+            if (teachersList.Count == 0)
+            {
+                Console.WriteLine("No teachers found.");
+                return 0;
+            }
+            else
+            {
+                Console.WriteLine("Teachers List:");
+                foreach (Teachers teacher in teachersList)
+                {
+                    Console.WriteLine($"ID: {teacher.TeacherId}, First Name: {teacher.TeacherFirstName}," +
+                        $" Last Name: {teacher.TeacherLastName}, Birth Date: {teacher.TeacherBirthdate.ToShortDateString()}," +
+                        $" Field: {teacher.TeacherField}, Contact Number: {teacher.TeacherContactNumber}," +
+                        $" Email Address: {teacher.TeacherEmailAddress}");
+                }
+                return teachersList.Count;
+            }
+        }
         public int UpdateTeacher(int teacherId, string newFirstName, string newLastName, DateTime newBirthdate,
             string newField, int newContactNumber, string newEmailAddress)
         {
@@ -479,6 +540,25 @@ namespace Topics.Controller
                 Console.WriteLine($"Error retrieving subjects: {ex.Message}");
             }
             return subjectsList;
+        }
+        public int ViewAllSubjects()
+        {
+            List<Subjects> subjectsList = GetAllSubjects();
+            if (subjectsList.Count == 0)
+            {
+                Console.WriteLine("No subjects found.");
+                return 0;
+            }
+            else
+            {
+                Console.WriteLine("Subjects List:");
+                foreach (Subjects subject in subjectsList)
+                {
+                    Console.WriteLine($"ID: {subject.SubjectId}, Name: {subject.SubjectName}," +
+                        $" Description: {subject.SubjectDescription}, Year Level: {subject.SubjectYearLevel}");
+                }
+                return subjectsList.Count;
+            }
         }
         public int UpdateSubject(int subjectId, string newSubjectName, string newSubjectDescription, int newSubjectYearLevel)
         {
