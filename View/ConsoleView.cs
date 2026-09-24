@@ -65,11 +65,13 @@ namespace Topics.View
             foreach (Students student in studentsList)
             {
                 Console.WriteLine($"ID: {student.studentId}, First Name: {student.studentFirstname}," +
-                    $" Last Name: {student.studentLastName}, Age: {student.studentAge}," +
-                    $" Birth Date: {student.studentBirthDate.ToShortDateString()}, Gender: {student.studentGender}," +
-                    $" Year Level: {student.studentYearLevel}");
+                    $" Last Name: {student.studentLastName}, Age: {student.studentAge}, Birth Date: {student.studentBirthDate.ToShortDateString()}," +
+                    $" Gender: {student.studentGender}, Year Level: {student.studentYearLevel}," +
+                    $" Contact Number: {student.studentContactNumber}, Email Address: {student.studentEmailAddress}");
             }
         }
+
+
         public void DisplayTeachers(List<Teachers> teachersList)
         {
             Console.WriteLine("Teachers List:");
@@ -101,6 +103,10 @@ namespace Topics.View
         { 
             
             return Console.ReadLine();
+        }
+        public long  GetLongInput()
+        {
+            return long.Parse(Console.ReadLine());
         }
         public int GetIntInput()
         {

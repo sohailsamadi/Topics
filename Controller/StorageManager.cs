@@ -200,9 +200,9 @@ namespace Topics.Controller
                 return 0;
             }
         }
-        public List<Topics> GetAllTopics()// this method retrieves all topics from the database and returns a list of Topics objects
+        public List<Model.TopicForSubjects> GetAllTopics()// this method retrieves all topics from the database and returns a list of TopicForSubjects objects
         {
-            List<Topics> topicsList = new List<Topics>();
+            List<Model.TopicForSubjects> topicsList = new List<Model.TopicForSubjects>();
             string query = "SELECT * FROM Topics";
             try
             {
@@ -212,14 +212,13 @@ namespace Topics.Controller
                     {
                         while (reader.Read())
                         {
-                            Topics topic = new Topics()
+                            Model.TopicForSubjects topic = new Model.TopicForSubjects()
                             {
-                                topicId = reader.GetInt32(0),
-                                topicName = reader.GetString(1),
-                                topicDescription = reader.GetString(2),
-                                topicLevel = reader.GetInt32(3),
-                                topicSubject = reader.GetString(4),
-                                topicPages = reader.GetInt32(5)
+                                topicName = reader.GetString(0),
+                                topicDescription = reader.GetString(1),
+                                topicLevel = reader.GetInt32(2),
+                                topicSubject = reader.GetString(3),
+                                topicPages = reader.GetInt32(4)
                             };
                             topicsList.Add(topic);
                         }
@@ -236,6 +235,7 @@ namespace Topics.Controller
                 Console.WriteLine($"Error retrieving topics: {ex.Message}");
             }
             return topicsList;
+
         }
         public int UpdateTopic(int topicId, string newTopicName , string newTopicDescription, int newTopicLevel, string newTopicSubject, int newTopicPages)
         {
@@ -362,8 +362,7 @@ namespace Topics.Controller
         public int UpdateTeacher(int teacherId, string newFirstName, string newLastName, DateTime newBirthdate,
             string newField, int newContactNumber, string newEmailAddress)
         {
-            string query = "UPDATE Teachers SET TeacherFirstName = @newFirstName, TeacherLastName = @newLastName," +
-                " TeacherBirthdate = @newBirthdate, TeacherField = @newField, TeacherContactNumber = @newContactNumber, TeacherEmailAddress = @newEmailAddress WHERE TeacherId = @teacherId";
+            string query = "UPDATE Teachers SET TeacherFirstName = @newFirstName, TeacherLastName = @newLastName, TeacherBirthdate = @newBirthdate, TeacherField = @newField, TeacherContactNumber = @newContactNumber, TeacherEmailAddress = @newEmailAddress WHERE TeacherId = @teacherId";
             try
             {
                 using (SqlCommand command = new SqlCommand(query, conn))
@@ -480,6 +479,80 @@ namespace Topics.Controller
                 Console.WriteLine($"Error retrieving subjects: {ex.Message}");
             }
             return subjectsList;
+        }
+        public int UpdateSubject(int subjectId, string newSubjectName, string newSubjectDescription, int newSubjectYearLevel)
+        {
+            string query = "UPDATE Subjects SET SubjectName = @newSubjectName, SubjectDescription = @newSubjectDescription, SubjectYearLevel = @newSubjectYearLevel WHERE SubjectId = @subjectId";
+            try
+            {
+                using (SqlCommand command = new SqlCommand(query, conn))
+                {
+                    command.Parameters.AddWithValue("@newSubjectName", newSubjectName);
+                    command.Parameters.AddWithValue("@newSubjectDescription", newSubjectDescription);
+                    command.Parameters.AddWithValue("@newSubjectYearLevel", newSubjectYearLevel);
+                    command.Parameters.AddWithValue("@subjectId", subjectId);
+                    int rowsAffected = command.ExecuteNonQuery();
+                    return rowsAffected;
+                }
+            }
+            catch (SqlException ex)
+            {
+                Console.WriteLine($"SQL Error: {ex.Message}");
+                return 0;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error updating subject: {ex.Message}");
+                return 0;
+            }
+        }
+        public int InsertSubject(string subjectName, string subjectDescription, int subjectYearLevel)
+        {
+            string query = "INSERT INTO Subjects (SubjectName, SubjectDescription, SubjectYearLevel) " +
+                           "VALUES (@subjectName, @subjectDescription, @subjectYearLevel); " +
+                           "SELECT SCOPE_IDENTITY();"; // This query inserts a new subject into the Subjects table and retrieves the generated ID.
+            try
+            {
+                using (SqlCommand command = new SqlCommand(query, conn))
+                {
+                    command.Parameters.AddWithValue("@subjectName", subjectName);
+                    command.Parameters.AddWithValue("@subjectDescription", subjectDescription);
+                    command.Parameters.AddWithValue("@subjectYearLevel", subjectYearLevel);
+                    object result = command.ExecuteScalar();
+                    return Convert.ToInt32(result);
+                }
+            }
+            catch (SqlException ex)
+            {
+                Console.WriteLine($"SQL Error: {ex.Message}");
+                return 0;
+            }
+        }
+        public int DeleteSubject(int subjectId, string subjectName, string subjectDescription, int subjectYearLevel)
+        {
+            string query = "DELETE FROM Subjects WHERE SubjectId = @subjectId";
+            try
+            {
+                using (SqlCommand command = new SqlCommand(query, conn))
+                {
+                    command.Parameters.AddWithValue("@subjectId", subjectId);
+                    command.Parameters.AddWithValue("@subjectName", subjectName);
+                    command.Parameters.AddWithValue("@subjectDescription", subjectDescription);
+                    command.Parameters.AddWithValue("@subjectYearLevel", subjectYearLevel);
+                    int rowsAffected = command.ExecuteNonQuery();
+                    return rowsAffected;
+                }
+            }
+            catch (SqlException ex)
+            {
+                Console.WriteLine($"SQL Error: {ex.Message}");
+                return 0;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error deleting subject: {ex.Message}");
+                return 0;
+            }
         }
 
     }
