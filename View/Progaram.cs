@@ -147,6 +147,7 @@ namespace Topics.View
         }
         private static void UpdateTopicsName()
         {
+            ViewAllTopics(storageManager);
             myconsoleView.DisplayMessage("enter topic id to update:");
             int topicId = myconsoleView.GetIntInput();
             myconsoleView.DisplayMessage("Enter new topic name:");
@@ -164,7 +165,7 @@ namespace Topics.View
         }
         private static void InserNewTopics()
         {
-            ViewAllTopics(storageManager);
+            
             myconsoleView.DisplayMessage("Enter the new topic name:");
             string topicName = myconsoleView.GetInput();
             myconsoleView.DisplayMessage("Enter topic description:");
@@ -286,7 +287,6 @@ namespace Topics.View
         }  
         private static void InsertNewStudents()
         {
-            ViewAllStudents();
             myconsoleView.DisplayMessage("Enter student's first name:");
             string firstName = myconsoleView.GetInput();
             myconsoleView.DisplayMessage("Enter student's last name:");
@@ -426,7 +426,6 @@ namespace Topics.View
         }
         private static void InsertTeachers()
         {
-            ViewAllTeachers();
             myconsoleView .DisplayMessage("Enter the new teacher id:");
             int teacherId = myconsoleView.GetIntInput();
             myconsoleView.DisplayMessage("Enter the new teacher firstname:");
@@ -447,8 +446,8 @@ namespace Topics.View
         private static void DeleteTeachers()
         {
             ViewAllTeachers();
-            myconsoleView.DisplayMessage("Enter the name of the teacher to delete:");
-            string teacherName = myconsoleView.GetInput();
+            myconsoleView.DisplayMessage("Enter the teacher's ID:");
+            int teacherId = myconsoleView.GetIntInput();
             myconsoleView.DisplayMessage("Enter the teacher's first name:");
             string firstName = myconsoleView.GetInput();
             myconsoleView.DisplayMessage("Enter the teacher's last name:");
@@ -464,14 +463,16 @@ namespace Topics.View
             int rowsAffected;
             try
             {
-                rowsAffected = storageManager.DeleteTeacher(teacherName, firstName, lastName, birthdate, field, contactNumber, emailAddress);
+                rowsAffected = storageManager.DeleteTeacher(teacherId, firstName, lastName, birthdate, field, contactNumber, emailAddress);
                 if (rowsAffected > 0)
                 {
                     myconsoleView.DisplayMessage($"Rows affected: {rowsAffected}");
                 }
                 else
                 {
-                    myconsoleView.DisplayMessage($"No teacher found with that name '{teacherName}' and first name '{firstName}' and last name '{lastName}' and birthdate '{birthdate}' and field '{field}' and contact number '{contactNumber}' and email address '{emailAddress}'.");
+                    myconsoleView.DisplayMessage($"No teacher found with ID '{teacherId}' no teacher found with first name" +
+                        $" '{firstName}' and last name '{lastName}' no teacher found with birthdate '{birthdate}' no teacher found with field" +
+                        $" '{field}' no teacher found with contact number '{contactNumber}' no teacher found with email address '{emailAddress}'.");
                 }
             }
             catch (SqlException ex)
@@ -515,8 +516,7 @@ namespace Topics.View
             myconsoleView.DisplayMessage($"Rows affected: {rowsAffected}");
         }
         private static void InsertSubjects()
-        {
-            ViewAllSubjects();
+        { 
             myconsoleView.DisplayMessage("Enter the new subject name:");
             string subjectName = myconsoleView.GetInput();
             myconsoleView.DisplayMessage("Enter the new subject description:");
