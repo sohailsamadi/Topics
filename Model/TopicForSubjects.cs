@@ -8,26 +8,22 @@ namespace Topics.Model
 {
     public class TopicForSubjects
     {
-        public string topicName { get; set; }
-        public int topicLevel { get; set; }
-        public string topicDescription { get; set; }
-        public string topicSubject { get; set; }
-        public int topicPages { get; set; }
-        public TopicForSubjects(string topicName, int topicLevel, string topicDescription,
+        public int TopicLevel { get; set; }
+        public string TopicDescription { get; set; }
+        public string TopicSubject { get; set; }
+        public int TopicPages { get; set; }
+        public TopicForSubjects( int topicLevel, string topicDescription,
             string topicSubject, int topicPages)
         {
-            topicName = topicName;
-            topicLevel = topicLevel;
-            topicDescription = topicDescription;
-            topicSubject = topicSubject;
-            topicPages = topicPages;
+       
+            TopicLevel = topicLevel;
+            TopicDescription = topicDescription;
+            TopicSubject = topicSubject;
+            TopicPages  = topicPages;
         }
 
         public TopicForSubjects()
         {
-
         }
-
-
     }
 }

@@ -10,33 +10,31 @@ using Topics.View;
 
 namespace Topics.Controller  
 {
-    public class StorageManager // This is a class that shows I have created a class that called storagemanager.
+    public class StorageManager 
     {
-        private SqlConnection conn;// It creates a private field called conn of type SqlConnection, which will be used to establish a connection to the database.
+        private SqlConnection conn;
 
-      
-        public StorageManager(string connectionString)// This is a constructor for the StorageManager class that takes a connection string as a parameter.
+
+        public StorageManager(string connectionString)
         {
-            try//This is a try block that attempts to create a new SqlConnection object using the provided connection string and open the connection.
+            try
             {
-                conn = new SqlConnection(connectionString);// It creates a new SqlConnection object using the provided connection string.
-                conn.Open();// It opens the connection to the database.
+                conn = new SqlConnection(connectionString);
+                conn.Open();
                 Console.WriteLine(" connection successful.");
             }
-            catch (InvalidOperationException ex)// This is a catch block that handles an InvalidOperationException,
-                                                // which may occur if the connection string is invalid or if the connection is already open.
+            catch (InvalidOperationException ex)
+                                               
             {
                 Console.WriteLine("Invalid connection string or connection already open: ");
             }
-            catch (SqlException e)// This is a catch block that handles a SqlException, which may occur if there is an error while connecting to the database.
+            catch (SqlException e)
             {
                 Console.WriteLine("SQL error: " + e.Message);
 
                 Console.WriteLine("Error code: " + e.Number);
 
-                if (e.Message.Contains("attach as auto-named database.")) ;    // This is an if statement that checks if the error message
-                                                                         // contains the phrase "attach as auto-named database.",
-                                                                         // which indicates that the database is already attached or the file is in use.
+                if (e.Message.Contains("attach as auto-named database.")) ;   
                 {
                     Console.WriteLine("fix: Database is already attached or file is in use");
 
@@ -46,14 +44,14 @@ namespace Topics.Controller
                     Console.WriteLine("3 Or delete/rename dublicate DB i SQL server");
                 }
             }
-            catch (Exception ex)// This is a catch block that handles any other exceptions that may occur while connecting to the database.
+            catch (Exception ex)
             {
                 Console.WriteLine($"Error connecting to database: {ex.Message}");
 
             }
         }
 
-        public void CloseConnection()// This is a method that closes the connection to the database if it is open.
+        public void CloseConnection()
         {
             if (conn != null && conn.State == System.Data.ConnectionState.Open)
             {
@@ -61,10 +59,10 @@ namespace Topics.Controller
                 Console.WriteLine("Connection closed.");
             }
         }
-        public List<Students> GetAllStudents()// This is a method that retrieves all students from the database and returns a list of Students objects.
+        public List<Students> GetAllStudents()
         {
             List<Students> studentsList = new List<Students>();
-            string query = "SELECT * FROM Students";
+            string query = "SELECT * FROM dbo.Student";
             try
             {
                 using (SqlCommand command = new SqlCommand(query, conn))
@@ -75,14 +73,15 @@ namespace Topics.Controller
                         {
                             Students student = new Students();
                             {
-                                student.studentId = reader.GetInt32(0);
-                                student.studentFirstname = reader.GetString(1);
+                                student.studentID = reader.GetInt32(0);
+                                student.studentFirstName = reader.GetString(1);
                                 student.studentLastName = reader.GetString(2);
                                 student.studentAge = reader.GetInt32(3);
                                 student.studentBirthDate = reader.GetDateTime(4);
                                 student.studentGender = reader.GetString(5);
                                 student.studentYearLevel = reader.GetInt32(6);
-                                student.studentContactNumber = reader.GetInt64(7);
+                          
+                                student.studentContactNumber = reader.GetString(7);
                                 student.studentEmailAddress = reader.GetString(8);
                             }
                             ;
@@ -117,7 +116,7 @@ namespace Topics.Controller
                 Console.WriteLine("Students List:");
                 foreach (Students student in studentsList)
                 {
-                    Console.WriteLine($"ID: {student.studentId}, First Name: {student.studentFirstname}," +
+                    Console.WriteLine($"ID: {student.studentID}, First Name: {student.studentFirstName}," +
                         $" Last Name: {student.studentLastName}, Age: {student.studentAge}, Birth Date: {student.studentBirthDate.ToShortDateString()}," +
                         $" Gender: {student.studentGender}, Year Level: {student.studentYearLevel}," +
                         $" Contact Number: {student.studentContactNumber}, Email Address: {student.studentEmailAddress}");
@@ -125,7 +124,7 @@ namespace Topics.Controller
                 return studentsList.Count;
             }
         }
-        public int UpdateStudent(int studentId, string newFirstName, string newLastName, int newAge,
+        public int UpdateStudent( string newFirstName, string newLastName, int newAge,
             DateTime newBirthDate, string newGender, int newYearLevel, long newContactNumber, string newEmailAddress)
         {
             string query = "UPDATE Students SET studentFirstname = @newFirstName, studentLastName" +
@@ -143,7 +142,6 @@ namespace Topics.Controller
                     command.Parameters.AddWithValue("@newYearLevel", newYearLevel);
                     command.Parameters.AddWithValue("@newContactNumber", newContactNumber);
                     command.Parameters.AddWithValue("@newEmailAddress", newEmailAddress);
-                    command.Parameters.AddWithValue("@studentId", studentId);
                     int rowsAffected = command.ExecuteNonQuery();
                     return rowsAffected;
                 }
@@ -160,12 +158,12 @@ namespace Topics.Controller
             }
         }
         public int InsertStudent(string firstName, string lastName, int age, DateTime birthDate,
-        
+
             string gender, int yearLevel, long contactNumber, string emailAddress)
         {
             string query = "INSERT INTO Students (studentFirstname, studentLastName, studentAge, studentBirthDate, studentGender, studentYearLevel, studentContactNumber, studentEmailAddress) " +
                            "VALUES (@firstName, @lastName, @age, @birthDate, @gender, @yearLevel, @contactNumber, @emailAddress); " +
-                           "SELECT SCOPE_IDENTITY();"; // This query inserts a new student into the Students table and retrieves the generated ID.
+                           "SELECT SCOPE_IDENTITY();"; 
             try
             {
                 using (SqlCommand command = new SqlCommand(query, conn))
@@ -189,7 +187,7 @@ namespace Topics.Controller
                 return 0;
             }
         }
-        public int DeleteStudent(int studentId, string studentFirtsName, string lastName, int age, DateTime
+        public int DeleteStudent(int studentID, string studentFirtsName, string lastName, int age, DateTime
             birthDate, string gender, int yearLevel, long contactNumber, string emailAddress)
         {
             string query = "DELETE FROM Students WHERE studentId = @studentId";
@@ -197,7 +195,7 @@ namespace Topics.Controller
             {
                 using (SqlCommand command = new SqlCommand(query, conn))
                 {
-                    command.Parameters.AddWithValue("@studentId", studentId);
+                    command.Parameters.AddWithValue("@studentId", studentID);
                     command.Parameters.AddWithValue("@studentFirtsName", studentFirtsName);
                     command.Parameters.AddWithValue("@lastName", lastName);
                     command.Parameters.AddWithValue("@age", age);
@@ -221,10 +219,10 @@ namespace Topics.Controller
                 return 0;
             }
         }
-        public List<Model.TopicForSubjects> GetAllTopics()// this method retrieves all topics from the database and returns a list of TopicForSubjects objects
+        public List<Model.TopicForSubjects> GetAllTopics()
         {
             List<Model.TopicForSubjects> topicsList = new List<Model.TopicForSubjects>();
-            string query = "SELECT * FROM Topics";
+            string query = "SELECT * FROM dbo.Topic";
             try
             {
                 using (SqlCommand command = new SqlCommand(query, conn))
@@ -235,11 +233,11 @@ namespace Topics.Controller
                         {
                             Model.TopicForSubjects topic = new Model.TopicForSubjects()
                             {
-                                topicName = reader.GetString(0),
-                                topicDescription = reader.GetString(1),
-                                topicLevel = reader.GetInt32(2),
-                                topicSubject = reader.GetString(3),
-                                topicPages = reader.GetInt32(4)
+                                //TopicName = reader.GetString(0),
+                                TopicDescription = reader.GetString(1),
+                                TopicSubject = reader.GetString(2),
+                                TopicLevel = reader.GetInt16(3),
+                                TopicPages = reader.GetInt16(4)
                             };
                             topicsList.Add(topic);
                         }
@@ -271,15 +269,15 @@ namespace Topics.Controller
                 Console.WriteLine("Topics List:");
                 foreach (Model.TopicForSubjects topic in topicsList)
                 {
-                    Console.WriteLine($"Name: {topic.topicName}, Level: {topic.topicLevel}, Description: {topic.topicDescription}," +
-                        $" Subject: {topic.topicSubject}, Pages: {topic.topicPages}");
+                    Console.WriteLine($" Level: {topic.TopicLevel}, Description: {topic.TopicDescription}," +
+                        $" Subject: {topic.TopicSubject}, Pages: {topic.TopicPages}");
                 }
                 return topicsList.Count;
             }
         }
-        public int UpdateTopic(int topicId, string newTopicName , string newTopicDescription, int newTopicLevel, string newTopicSubject, int newTopicPages)
+        public int UpdateTopic(string newTopicName, string newTopicDescription, int newTopicLevel, string newTopicSubject, int newTopicPages)
         {
-            string query = "UPDATE Topics SET topicName = @newTopicName, topicDescription = @newTopicDescription, topicLevel = @newTopicLevel, topicSubject = @newTopicSubject, topicPages = @newTopicPages WHERE topicId = @topicId";
+            string query = "UPDATE dbo.Topics SET topicName = @newTopicName, topicDescription = @newTopicDescription, topicLevel = @newTopicLevel, topicSubject = @newTopicSubject, topicPages = @newTopicPages WHERE topicId = @topicId";
             try
             {
                 using (SqlCommand command = new SqlCommand(query, conn))
@@ -289,7 +287,6 @@ namespace Topics.Controller
                     command.Parameters.AddWithValue("@newTopicLevel", newTopicLevel);
                     command.Parameters.AddWithValue("@newTopicSubject", newTopicSubject);
                     command.Parameters.AddWithValue("@newTopicPages", newTopicPages);
-                    command.Parameters.AddWithValue("@topicId", topicId);
                     int rowsAffected = command.ExecuteNonQuery();
                     return rowsAffected;
                 }
@@ -309,7 +306,7 @@ namespace Topics.Controller
         {
             string query = "INSERT INTO Topics (topicName, topicDescription, topicLevel, topicSubject, topicPages) " +
                            "VALUES (@topicName, @topicDescription, @topicLevel, @topicSubject, @topicPages); " +
-                           "SELECT SCOPE_IDENTITY();"; // This query inserts a new topic into the Topics table and retrieves the generated ID.
+                           "SELECT SCOPE_IDENTITY();"; 
             try
             {
                 using (SqlCommand command = new SqlCommand(query, conn))
@@ -319,8 +316,8 @@ namespace Topics.Controller
                     command.Parameters.AddWithValue("@topicLevel", topicLevel);
                     command.Parameters.AddWithValue("@topicSubject", topicSubject);
                     command.Parameters.AddWithValue("@topicPages", topicPages);
-                    object result = command.ExecuteScalar(); // ExecuteScalar is used to retrieve the generated ID.
-                    return Convert.ToInt32(result); // Convert the result to an integer and return it.
+                    object result = command.ExecuteScalar(); 
+                    return Convert.ToInt32(result); 
                 }
             }
             catch (SqlException ex)
@@ -364,7 +361,7 @@ namespace Topics.Controller
         public List<Teachers> GetAllTeachers()// this method retrieves all teachers from the database and returns a list of Teachers objects
         {
             List<Teachers> teachersList = new List<Teachers>();
-            string query = "SELECT * FROM Teachers";
+            string query = "SELECT * FROM dbo.Teacher";
             try
             {
                 using (SqlCommand command = new SqlCommand(query, conn))
@@ -375,12 +372,12 @@ namespace Topics.Controller
                         {
                             Teachers teacher = new Teachers()
                             {
-                                TeacherId = reader.GetInt32(0),
+                                TeacherID = reader.GetInt32(0),
                                 TeacherFirstName = reader.GetString(1),
                                 TeacherLastName = reader.GetString(2),
                                 TeacherBirthdate = reader.GetDateTime(3),
                                 TeacherField = reader.GetString(4),
-                                TeacherContactNumber = reader.GetInt32(5),
+                                TeacherContactNumber = reader.GetString(5),
                                 TeacherEmailAddress = reader.GetString(6)
                             };
                             teachersList.Add(teacher);
@@ -412,7 +409,7 @@ namespace Topics.Controller
                 Console.WriteLine("Teachers List:");
                 foreach (Teachers teacher in teachersList)
                 {
-                    Console.WriteLine($"ID: {teacher.TeacherId}, First Name: {teacher.TeacherFirstName}," +
+                    Console.WriteLine($"ID: {teacher.TeacherID}, First Name: {teacher.TeacherFirstName}," +
                         $" Last Name: {teacher.TeacherLastName}, Birth Date: {teacher.TeacherBirthdate.ToShortDateString()}," +
                         $" Field: {teacher.TeacherField}, Contact Number: {teacher.TeacherContactNumber}," +
                         $" Email Address: {teacher.TeacherEmailAddress}");
@@ -420,7 +417,7 @@ namespace Topics.Controller
                 return teachersList.Count;
             }
         }
-        public int UpdateTeacher(int teacherId, string newFirstName, string newLastName, DateTime newBirthdate,
+        public int UpdateTeacher( string newFirstName, string newLastName, DateTime newBirthdate,
             string newField, int newContactNumber, string newEmailAddress)
         {
             string query = "UPDATE Teachers SET TeacherFirstName = @newFirstName, TeacherLastName = @newLastName, TeacherBirthdate = @newBirthdate, TeacherField = @newField, TeacherContactNumber = @newContactNumber, TeacherEmailAddress = @newEmailAddress WHERE TeacherId = @teacherId";
@@ -434,7 +431,6 @@ namespace Topics.Controller
                     command.Parameters.AddWithValue("@newField", newField);
                     command.Parameters.AddWithValue("@newContactNumber", newContactNumber);
                     command.Parameters.AddWithValue("@newEmailAddress", newEmailAddress);
-                    command.Parameters.AddWithValue("@teacherId", teacherId);
                     int rowsAffected = command.ExecuteNonQuery();
                     return rowsAffected;
                 }
@@ -476,7 +472,7 @@ namespace Topics.Controller
                 return 0;
             }
         }
-        public int DeleteTeacher(int teacherId, string firstName, string lastName, DateTime birthdate,
+        public int DeleteTeacher(int teacherID, string firstName, string lastName, DateTime birthdate,
             string field, int contactNumber, string emailAddress)
         {
             string query = "DELETE FROM Teachers WHERE TeacherId = @teacherId";
@@ -484,7 +480,7 @@ namespace Topics.Controller
             {
                 using (SqlCommand command = new SqlCommand(query, conn))
                 {
-                    command.Parameters.AddWithValue("@teacherId", teacherId);
+                    command.Parameters.AddWithValue("@teacherId", teacherID);
                     command.Parameters.AddWithValue("@firstName", firstName);
                     command.Parameters.AddWithValue("@lastName", lastName);
                     command.Parameters.AddWithValue("@birthdate", birthdate);
@@ -509,7 +505,7 @@ namespace Topics.Controller
         public List<Subjects> GetAllSubjects()
         {
             List<Subjects> subjectsList = new List<Subjects>();
-            string query = "SELECT * FROM Subjects";
+            string query = "SELECT * FROM dbo.Subjects";
             try
             {
                 using (SqlCommand command = new SqlCommand(query, conn))
@@ -520,7 +516,7 @@ namespace Topics.Controller
                         {
                             Subjects subject = new Subjects()
                             {
-                                SubjectId = reader.GetInt32(0),
+                                SubjectID = reader.GetInt32(0),
                                 SubjectName = reader.GetString(1),
                                 SubjectDescription = reader.GetString(2),
                                 SubjectYearLevel = reader.GetInt32(3),
@@ -554,15 +550,15 @@ namespace Topics.Controller
                 Console.WriteLine("Subjects List:");
                 foreach (Subjects subject in subjectsList)
                 {
-                    Console.WriteLine($"ID: {subject.SubjectId}, Name: {subject.SubjectName}," +
+                    Console.WriteLine($"ID: {subject.SubjectID}, Name: {subject.SubjectName}," +
                         $" Description: {subject.SubjectDescription}, Year Level: {subject.SubjectYearLevel}");
                 }
                 return subjectsList.Count;
             }
         }
-        public int UpdateSubject(int subjectId, string newSubjectName, string newSubjectDescription, int newSubjectYearLevel)
+        public int UpdateSubject(int subjectID, string newSubjectName, string newSubjectDescription, int newSubjectYearLevel)
         {
-            string query = "UPDATE Subjects SET SubjectName = @newSubjectName, SubjectDescription = @newSubjectDescription, SubjectYearLevel = @newSubjectYearLevel WHERE SubjectId = @subjectId";
+            string query = "UPDATE dbo.Subjects SET SubjectName = @newSubjectName, SubjectDescription = @newSubjectDescription, SubjectYearLevel = @newSubjectYearLevel WHERE SubjectId = @subjectId";
             try
             {
                 using (SqlCommand command = new SqlCommand(query, conn))
@@ -570,7 +566,7 @@ namespace Topics.Controller
                     command.Parameters.AddWithValue("@newSubjectName", newSubjectName);
                     command.Parameters.AddWithValue("@newSubjectDescription", newSubjectDescription);
                     command.Parameters.AddWithValue("@newSubjectYearLevel", newSubjectYearLevel);
-                    command.Parameters.AddWithValue("@subjectId", subjectId);
+                    command.Parameters.AddWithValue("@subjectId", subjectID);
                     int rowsAffected = command.ExecuteNonQuery();
                     return rowsAffected;
                 }
@@ -608,14 +604,14 @@ namespace Topics.Controller
                 return 0;
             }
         }
-        public int DeleteSubject(int subjectId, string subjectName, string subjectDescription, int subjectYearLevel)
+        public int DeleteSubject(int subjectID, string subjectName, string subjectDescription, int subjectYearLevel)
         {
-            string query = "DELETE FROM Subjects WHERE SubjectId = @subjectId";
+            string query = "DELETE FROM Subjects WHERE SubjectID = @subjectID";
             try
             {
                 using (SqlCommand command = new SqlCommand(query, conn))
                 {
-                    command.Parameters.AddWithValue("@subjectId", subjectId);
+                    command.Parameters.AddWithValue("@subjectID", subjectID);
                     command.Parameters.AddWithValue("@subjectName", subjectName);
                     command.Parameters.AddWithValue("@subjectDescription", subjectDescription);
                     command.Parameters.AddWithValue("@subjectYearLevel", subjectYearLevel);
@@ -633,7 +629,7 @@ namespace Topics.Controller
                 Console.WriteLine($"Error deleting subject: {ex.Message}");
                 return 0;
             }
-        }
 
+        }
     }
 }

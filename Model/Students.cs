@@ -9,23 +9,23 @@ namespace Topics.Model
 {
     public class Students
     {
-        public int studentId { get; set; }
-        public string studentFirstname { get; set; }
+        public int studentID { get; set; }
+        public string studentFirstName { get; set; }
         public string studentLastName { get; set; }
         public int studentAge { get; set; }
         public DateTime studentBirthDate { get; set; }
         public string studentGender { get; set; }
         public int studentYearLevel { get; set; }
-        public long studentContactNumber { get; set; }
+        public string studentContactNumber { get; set; }
         public string studentEmailAddress { get; set; }
 
 
-        public Students(int studentId, string studentFirstname, string studentLastName,
+        public Students(int studentID, string studentFirstname, string studentLastName,
             int studentAge, DateTime studentBirthDate, string studentGender, int studentYearLevel,
-            long studentContactNumber, string studentEmailAddress, int studentNationalID)
+            string studentContactNumber, string studentEmailAddress)
         {
-            this.studentId = studentId;
-            this.studentFirstname = studentFirstname;
+            this.studentID = studentID;
+            this.studentFirstName = studentFirstname;
             this.studentLastName = studentLastName;
             this.studentAge = studentAge;
             this.studentBirthDate = studentBirthDate;

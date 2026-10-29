@@ -13,15 +13,13 @@ namespace Topics.Model
         public string TeacherLastName { get; set; }
         public DateTime TeacherBirthdate { get; set; }
         public string TeacherField { get; set; }
-        public int TeacherContactNumber { get; set; }
+        public string  TeacherContactNumber { get; set; }
         public string TeacherEmailAddress { get; set; }
-        public int TeacherId { get; internal set; }
-
-        public Teachers(int teacherId, string teacherFirstName, string teacherLastName,
-            DateTime teacherBirthdate, string teacherField, int teacherContactNumber,
+        public Teachers(int teacherID, string teacherFirstName, string teacherLastName,
+            DateTime teacherBirthdate, string teacherField, string teacherContactNumber,
             string teacherEmailAddress)
         {
-            TeacherID = teacherId;
+            TeacherID = teacherID;
             TeacherFirstName = teacherFirstName;
             TeacherLastName = teacherLastName;
             TeacherBirthdate = teacherBirthdate;
