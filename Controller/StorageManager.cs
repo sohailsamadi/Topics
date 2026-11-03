@@ -187,23 +187,14 @@ namespace Topics.Controller
                 return 0;
             }
         }
-        public int DeleteStudent(int studentID, string studentFirtsName, string lastName, int age, DateTime
-            birthDate, string gender, int yearLevel, long contactNumber, string emailAddress)
+        public int DeleteStudent(int studentId)
         {
-            string query = "DELETE FROM Students WHERE studentId = @studentId";
+            string query = "DELETE FROM dbo.Student WHERE studentId = @studentId";
             try
             {
                 using (SqlCommand command = new SqlCommand(query, conn))
                 {
-                    command.Parameters.AddWithValue("@studentId", studentID);
-                    command.Parameters.AddWithValue("@studentFirtsName", studentFirtsName);
-                    command.Parameters.AddWithValue("@lastName", lastName);
-                    command.Parameters.AddWithValue("@age", age);
-                    command.Parameters.AddWithValue("@birthDate", birthDate);
-                    command.Parameters.AddWithValue("@gender", gender);
-                    command.Parameters.AddWithValue("@yearLevel", yearLevel);
-                    command.Parameters.AddWithValue("@contactNumber", contactNumber);
-                    command.Parameters.AddWithValue("@emailAddress", emailAddress);
+                    command.Parameters.AddWithValue("@studentId", studentId);
                     int rowsAffected = command.ExecuteNonQuery();
                     return rowsAffected;
                 }
@@ -218,7 +209,7 @@ namespace Topics.Controller
                 Console.WriteLine($"Error deleting student: {ex.Message}");
                 return 0;
             }
-        }
+        }  
         public List<Model.TopicForSubjects> GetAllTopics()
         {
             List<Model.TopicForSubjects> topicsList = new List<Model.TopicForSubjects>();
@@ -472,21 +463,21 @@ namespace Topics.Controller
                 return 0;
             }
         }
-        public int DeleteTeacher(int teacherID, string firstName, string lastName, DateTime birthdate,
-            string field, int contactNumber, string emailAddress)
+        public int DeleteTeacherByID(int teacherID)
         {
-            string query = "DELETE FROM Teachers WHERE TeacherId = @teacherId";
+            string query = "DELETE FROM dbo.Teacher WHERE TeacherId = @teacherId";
             try
             {
                 using (SqlCommand command = new SqlCommand(query, conn))
                 {
                     command.Parameters.AddWithValue("@teacherId", teacherID);
-                    command.Parameters.AddWithValue("@firstName", firstName);
-                    command.Parameters.AddWithValue("@lastName", lastName);
-                    command.Parameters.AddWithValue("@birthdate", birthdate);
-                    command.Parameters.AddWithValue("@field", field);
-                    command.Parameters.AddWithValue("@contactNumber", contactNumber);
-                    command.Parameters.AddWithValue("@emailAddress", emailAddress);
+                    //command.Parameters.AddWithValue("@firstName", firstName);
+                    //command.Parameters.AddWithValue("@lastName", lastName);
+                    //command.Parameters.AddWithValue("@birthdate", birthdate);
+                    //command.Parameters.AddWithValue("@field", field);
+                    //command.Parameters.AddWithValue("@contactNumber", contactNumber);
+                    //command.Parameters.AddWithValue("@emailAddress", emailAddress);
+                    //command.Parameters.AddWithValue("@teacherId", teacherID);
                     int rowsAffected = command.ExecuteNonQuery();
                     return rowsAffected;
                 }
@@ -519,7 +510,7 @@ namespace Topics.Controller
                                 SubjectID = reader.GetInt32(0),
                                 SubjectName = reader.GetString(1),
                                 SubjectDescription = reader.GetString(2),
-                                SubjectYearLevel = reader.GetInt32(3),
+                                SubjectYearLevel = reader.GetString(3)
                             };
                             subjectsList.Add(subject);
                         }

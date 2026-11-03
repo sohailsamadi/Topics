@@ -11,9 +11,9 @@ namespace Topics.Model
         public int SubjectID { get; set; }
         public string SubjectName { get; set; }
         public string SubjectDescription { get; set; }
-        public int SubjectYearLevel { get; set; }
+        public String SubjectYearLevel { get; set; }
         public Subjects(int subjectID, string subjectName,
-            string subjectDescription, int subjectYearLevel)
+            string subjectDescription, String subjectYearLevel)
         {
             SubjectID = subjectID;
             SubjectName = subjectName;
