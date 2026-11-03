@@ -547,9 +547,9 @@ namespace Topics.Controller
                 return subjectsList.Count;
             }
         }
-        public int UpdateSubject(int subjectID, string newSubjectName, string newSubjectDescription, int newSubjectYearLevel)
+        public int UpdateSubject(string newSubjectName, string newSubjectDescription, string newSubjectYearLevel)
         {
-            string query = "UPDATE dbo.Subjects SET SubjectName = @newSubjectName, SubjectDescription = @newSubjectDescription, SubjectYearLevel = @newSubjectYearLevel WHERE SubjectId = @subjectId";
+            string query = "UPDATE dbo.Subjects SET SubjectName = @newSubjectName, SubjectDescription = @newSubjectDescription, SubjectYearLevel = @newSubjectYearLevel WHERE SubjectID = @subjectID";
             try
             {
                 using (SqlCommand command = new SqlCommand(query, conn))
@@ -557,7 +557,6 @@ namespace Topics.Controller
                     command.Parameters.AddWithValue("@newSubjectName", newSubjectName);
                     command.Parameters.AddWithValue("@newSubjectDescription", newSubjectDescription);
                     command.Parameters.AddWithValue("@newSubjectYearLevel", newSubjectYearLevel);
-                    command.Parameters.AddWithValue("@subjectId", subjectID);
                     int rowsAffected = command.ExecuteNonQuery();
                     return rowsAffected;
                 }
