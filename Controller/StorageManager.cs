@@ -80,11 +80,9 @@ namespace Topics.Controller
                                 student.studentBirthDate = reader.GetDateTime(4);
                                 student.studentGender = reader.GetString(5);
                                 student.studentYearLevel = reader.GetInt32(6);
-                          
                                 student.studentContactNumber = reader.GetString(7);
                                 student.studentEmailAddress = reader.GetString(8);
                             }
-                            ;
                             studentsList.Add(student);
                         }
                         reader.Close();

@@ -139,10 +139,10 @@ namespace Topics.View
                     UpdateSubjects();
                     break;
                 case "3":
-                    InsertSubjects();
+                   DeleteSubjectsByID();
                     break;
                 case "4":
-                    DeleteSubjects();
+                    InsertSubjects();
                     break;
                 case null:
                 case "5":
@@ -509,6 +509,7 @@ namespace Topics.View
         }
         private static void InsertSubjects()
         {
+            ViewAllSubjects();
             myconsoleView.DisplayMessage("Enter the new subject name:");
             string subjectName = myconsoleView.GetInput();
             myconsoleView.DisplayMessage("Enter the new subject description:");
@@ -518,29 +519,29 @@ namespace Topics.View
             int generatedID = storageManager.InsertSubject(subjectName, subjectDescription, subjectYearLevel);
             myconsoleView.DisplayMessage($"Subject inserted. Generated ID: {generatedID}");
         }
-        private static void DeleteSubjects()
+        private static void DeleteSubjectsByID()
         {
             ViewAllSubjects();
             int rowsAffected;
-            myconsoleView.DisplayMessage("Enter the name of the subject to delete:");
-            string subjectName = myconsoleView.GetInput();
-            myconsoleView.DisplayMessage("Enter the subject description:");
-            string subjectDescription = myconsoleView.GetInput();
-            myconsoleView.DisplayMessage("Enter the subject year level:");
-            int subjectYearLevel = myconsoleView.GetIntInput();
-            myconsoleView.DisplayMessage("Enter the subject ID:");
+            myconsoleView.DisplayMessage("Enter the ID of the subject to delete:");
             int subjectID = myconsoleView.GetIntInput();
+            //myconsoleView.DisplayMessage("Enter the subject description:");
+            //string subjectDescription = myconsoleView.GetInput();
+            //myconsoleView.DisplayMessage("Enter the subject year level:");
+            //int subjectYearLevel = myconsoleView.GetIntInput();
+            //myconsoleView.DisplayMessage("Enter the subject ID:");
+            //int subjectID = myconsoleView.GetIntInput();
 
             try
             {
-                rowsAffected = storageManager.DeleteSubject(subjectID, subjectName, subjectDescription, subjectYearLevel);
+                rowsAffected = storageManager.DeleteSubject(subjectID, "" /*subjectName*/, "" /*subjectDescription*/, 0 /*subjectYearLevel*/);
                 if (rowsAffected > 0)
                 {
                     myconsoleView.DisplayMessage($"Rows affected: {rowsAffected}");
                 }
                 else
                 {
-                    myconsoleView.DisplayMessage($"No subject found with that name '{subjectName}'.");
+                    myconsoleView.DisplayMessage($"No subject found with that ID '{subjectID}'.");
                 }
             }
             catch (SqlException ex)
