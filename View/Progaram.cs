@@ -18,7 +18,7 @@ namespace Topics.View
         public static ConsoleView myconsoleView;
         static void Main(string[] args)
         {
-            String? choiceMainMenu=null,choiceTopicMenu=null,choiceStudentMenu=null,choiceTeacherMenu=null,choiceSubjectMenu=null;
+            String? choiceMainMenu = null, choiceTopicMenu = null, choiceStudentMenu = null, choiceTeacherMenu = null, choiceSubjectMenu = null;
             string connectionString = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=StudentTopics;Integrated Security=True;Connect Timeout=30;Encrypt=True;Trust Server Certificate=False;Application Intent=ReadWrite;Multi Subnet Failover=False;Command Timeout=30";
             storageManager = new StorageManager(connectionString);
             myconsoleView = new ConsoleView();
@@ -27,7 +27,8 @@ namespace Topics.View
             {
                 //Main menu
                 myconsoleView.DisplayMainMenu();
-                 choiceMainMenu = myconsoleView.GetInput();
+                choiceMainMenu = myconsoleView.GetInput();
+                Console.Clear();
 
                 switch (choiceMainMenu)
                 {
@@ -43,7 +44,7 @@ namespace Topics.View
                         myconsoleView.DisplayTeachersMenu();
                         choiceTeacherMenu = myconsoleView.GetInput();
                         break;
-                    case "4":   
+                    case "4":
                         myconsoleView.DisplaySubjectsMenu();
                         choiceSubjectMenu = myconsoleView.GetInput();
                         break;
@@ -51,7 +52,7 @@ namespace Topics.View
                 // Topics menu
                 myconsoleView.DisplayMessage("Select an option: ");
 
-                
+
                 switch (choiceTopicMenu)
                 {
                     case "1":
@@ -75,88 +76,97 @@ namespace Topics.View
                         myconsoleView.DisplayMessage("Invalid option. Please try again.");
                         break;
                 }
-            }
-            //Students menu
+
+                //Students menu
 
 
 
-            switch (choiceStudentMenu)
-            {
-                case "1":
-                    ViewAllStudents();
-                    break;
-                case "2":
-                    // call the existing method name in this file
-                    UpdateStudentsByName();
-                    break;
-                case "3":
-                    DeleteStudentByID();
-                    break;
-                case "4":
-                    InsertNewStudents();
-                    break;
-                case null:
-                    break;
-                case "5":
-                    exit = true;
-                    break;
-                default:
-                    myconsoleView.DisplayMessage("Invalid option. Please try again.");
-                    break;
-            }
-            // Teachers menu
-         
-        
-            switch (choiceTeacherMenu)
-            {
-                case "1":
-                    ViewAllTeachers();
-                    break;
-                case "2":
-                    UpdateTeachers();
-                    break;
-                case "3":
-                    DeleteTeachersByID();
-                    break;
-                case "4":
-                    InsertTeachers();
-                    break;
-                case null:
-                    break;
-                case "5":
-                    exit = true;
-                    break;
-                default:
-                    myconsoleView.DisplayMessage("Invalid option. Please try again.");
-                    break;
-            }
-            // Subjects menu
-           
-          
-            switch (choiceSubjectMenu)
-            {
-                case "1":
-                    ViewAllSubjects();
-                    break;
-                case "2":
-                    UpdateSubjects();
-                    break;
-                case "3":
-                   DeleteSubjectsByID();
-                    break;
-                case "4":
-                    InsertSubjects();
-                    break;
-                case null:
-                    break;
-                case "5":
-                    exit = true;
-                    break;
-                default:
-                    myconsoleView.DisplayMessage("Invalid option. Please try again.");
-                    break;
-            }
-        } // end while
+                switch (choiceStudentMenu)
+                {
+                    case "1":
+                        ViewAllStudents();
+                        break;
+                    case "2":
+                        // call the existing method name in this file
+                        UpdateStudentsByName();
+                        break;
+                    case "3":
+                        DeleteStudentByID();
+                        break;
+                    case "4":
+                        InsertNewStudents();
+                        break;
+                    case null:
+                        break;
+                    case "5":
+                        exit = true;
+                        break;
+                    default:
+                        myconsoleView.DisplayMessage("Invalid option. Please try again.");
+                        break;
+                }
+                // Teachers menu
+
+
+                switch (choiceTeacherMenu)
+                {
+                    case "1":
+                        ViewAllTeachers();
+                        break;
+                    case "2":
+                        UpdateTeachers();
+                        break;
+                    case "3":
+                        DeleteTeachersByID();
+                        break;
+                    case "4":
+                        InsertTeachers();
+                        break;
+                    case null:
+                        break;
+                    case "5":
+                        exit = true;
+                        break;
+                    default:
+                        myconsoleView.DisplayMessage("Invalid option. Please try again.");
+                        break;
+                }
+                // Subjects menu
+
+
+                switch (choiceSubjectMenu)
+                {
+                    case "1":
+                        ViewAllSubjects();
+                        break;
+                    case "2":
+                        UpdateSubjects();
+                        break;
+                    case "3":
+                        DeleteSubjectsByID();
+                        break;
+                    case "4":
+                        InsertSubjects();
+                        break;
+                    case null:
+                        break;
+                    case "5":
+                        exit = true;
+                        break;
+                    default:
+                        myconsoleView.DisplayMessage("Invalid option. Please try again.");
+                        break;
+                }
+                Console.WriteLine("Please press any key to continue...");
+                Console.ReadKey();
+                Console.Clear();
+                choiceMainMenu = null;
+                choiceTopicMenu = null;
+                choiceStudentMenu = null;
+                choiceTeacherMenu = null;
+                choiceSubjectMenu = null;
+            }// end while
+        }
 
         private static void ViewAllTopics()
         {
@@ -173,10 +183,10 @@ namespace Topics.View
             myconsoleView.DisplayMessage("Enter topic's new level:");
             int TopicLevel = myconsoleView.GetIntInput();
             myconsoleView.DisplayMessage("Enter topic's new subject:");
-            string TopicSubject = myconsoleView.GetInput();
+            int TopicSubject = myconsoleView.GetIntInput();
             myconsoleView.DisplayMessage("Enter topic's new pages:");
             int TopicPages = myconsoleView.GetIntInput();
-            int rowsAffected = storageManager.UpdateTopic( TopicName, TopicDescription, TopicLevel, TopicSubject, TopicPages);
+            int rowsAffected = storageManager.UpdateTopic(TopicName, TopicDescription, TopicLevel, TopicSubject, TopicPages);
             myconsoleView.DisplayMessage($"Rows affected: {rowsAffected}");
         }
         private static void InsertNewTopic()

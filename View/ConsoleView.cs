@@ -58,8 +58,7 @@ namespace Topics.View
                 Console.WriteLine($"Level: {topic.Level}, Description: {topic.TopicDescription}," +
                     $" Subject: {topic.TopicSubject}, Pages: {topic.TopicPages}");
             }
-            Console.WriteLine("Press any key to continue...");
-            Console.ReadKey();
+        
         }
         public void DisplayTeachersMenu()
         {

@@ -10,10 +10,10 @@ namespace Topics.Model
     {
         public int Level { get; set; }
         public string TopicDescription { get; set; }
-        public string TopicSubject { get; set; }
+        public int TopicSubject { get; set; }
         public int TopicPages { get; set; }
         public TopicForSubjects( int topicLevel, string topicDescription,
-            string topicSubject, int topicPages)
+            int topicSubject, int topicPages)
         {
        
             Level = topicLevel;

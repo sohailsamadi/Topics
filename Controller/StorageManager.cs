@@ -223,7 +223,7 @@ namespace Topics.Controller
                             {
                                 //TopicName = reader.GetString(0),
                                 TopicDescription = reader.GetString(1),
-                                TopicSubject = reader.GetString(2),
+                                TopicSubject = reader.GetInt32(2),
                                 Level = reader.GetInt16(3),
                                 TopicPages = reader.GetInt16(4)
                             };
@@ -263,7 +263,7 @@ namespace Topics.Controller
                 return topicsList.Count;
             }
         }
-        public int UpdateTopic( string newTopicName, string newTopicDescription, int newTopicLevel, string newTopicSubject, int newTopicPages)
+        public int UpdateTopic( string newTopicName, string newTopicDescription, int newTopicLevel, int newTopicSubject, int newTopicPages)
         {
             string query = "UPDATE dbo.Topics SET topicName = @newTopicName, topicDescription = @newTopicDescription, topicLevel = @newTopicLevel, topicSubject = @newTopicSubject, topicPages = @newTopicPages WHERE topicId = @topicId";
             try
