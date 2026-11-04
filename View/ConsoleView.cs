@@ -55,7 +55,7 @@ namespace Topics.View
         {
             foreach (Model.TopicForSubjects topic in topicslist)
             {
-                Console.WriteLine($"Level: {topic.TopicLevel}, Description: {topic.TopicDescription}," +
+                Console.WriteLine($"Level: {topic.Level}, Description: {topic.TopicDescription}," +
                     $" Subject: {topic.TopicSubject}, Pages: {topic.TopicPages}");
             }
             Console.WriteLine("Press any key to continue...");

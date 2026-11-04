@@ -8,7 +8,7 @@ namespace Topics.Model
 {
     public class TopicForSubjects
     {
-        public int TopicLevel { get; set; }
+        public int Level { get; set; }
         public string TopicDescription { get; set; }
         public string TopicSubject { get; set; }
         public int TopicPages { get; set; }
@@ -16,7 +16,7 @@ namespace Topics.Model
             string topicSubject, int topicPages)
         {
        
-            TopicLevel = topicLevel;
+            Level = topicLevel;
             TopicDescription = topicDescription;
             TopicSubject = topicSubject;
             TopicPages  = topicPages;

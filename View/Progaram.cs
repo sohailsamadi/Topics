@@ -51,7 +51,7 @@ namespace Topics.View
                 // Topics menu
                 myconsoleView.DisplayMessage("Select an option: ");
 
-
+                
                 switch (choiceTopicMenu)
                 {
                     case "1":
@@ -67,6 +67,7 @@ namespace Topics.View
                         InsertNewTopic();
                         break;
                     case null:
+                        break;
                     case "5":
                         exit = true;
                         break;
@@ -95,6 +96,7 @@ namespace Topics.View
                     InsertNewStudents();
                     break;
                 case null:
+                    break;
                 case "5":
                     exit = true;
                     break;
@@ -120,6 +122,7 @@ namespace Topics.View
                     InsertTeachers();
                     break;
                 case null:
+                    break;
                 case "5":
                     exit = true;
                     break;
@@ -145,6 +148,7 @@ namespace Topics.View
                     InsertSubjects();
                     break;
                 case null:
+                    break;
                 case "5":
                     exit = true;
                     break;
@@ -172,7 +176,7 @@ namespace Topics.View
             string TopicSubject = myconsoleView.GetInput();
             myconsoleView.DisplayMessage("Enter topic's new pages:");
             int TopicPages = myconsoleView.GetIntInput();
-            int rowsAffected = storageManager.UpdateTopic(TopicName, TopicDescription, TopicLevel, TopicSubject, TopicPages);
+            int rowsAffected = storageManager.UpdateTopic( TopicName, TopicDescription, TopicLevel, TopicSubject, TopicPages);
             myconsoleView.DisplayMessage($"Rows affected: {rowsAffected}");
         }
         private static void InsertNewTopic()
