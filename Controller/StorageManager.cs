@@ -159,7 +159,7 @@ namespace Topics.Controller
 
             string gender, int yearLevel, long contactNumber, string emailAddress)
         {
-            string query = "INSERT INTO Students (studentFirstname, studentLastName, studentAge, studentBirthDate, studentGender, studentYearLevel, studentContactNumber, studentEmailAddress) " +
+            string query = "INSERT INTO dbo.Student (Firstname, LastName, Age, BirthDate,Gender,YearLevel, ContactNumber, EmailAddress) " +
                            "VALUES (@firstName, @lastName, @age, @birthDate, @gender, @yearLevel, @contactNumber, @emailAddress); " +
                            "SELECT SCOPE_IDENTITY();"; 
             try
