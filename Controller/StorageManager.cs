@@ -538,7 +538,7 @@ namespace Topics.Controller
         }
         public int UpdateSubject(string newSubjectName, string newSubjectDescription, string newSubjectYearLevel)
         {
-            string query = "UPDATE dbo.Subjects SET SubjectName = @newSubjectName, SubjectDescription = @newSubjectDescription, SubjectYearLevel = @newSubjectYearLevel WHERE SubjectID = @subjectID";
+            string query = "UPDATE dbo.Subjects SET Name = @newSubjectName,Description = @newSubjectDescription,YearLevel = @newSubjectYearLevel WHERE SubjectID = @subjectID";
             try
             {
                 using (SqlCommand command = new SqlCommand(query, conn))
@@ -563,7 +563,7 @@ namespace Topics.Controller
         }
         public int InsertSubject(string subjectName, string subjectDescription, int subjectYearLevel)
         {
-            string query = "INSERT INTO Subjects (SubjectName, SubjectDescription, SubjectYearLevel) " +
+            string query = "INSERT INTO dbo.Subjects (Name, Description, YearLevel) " +
                            "VALUES (@subjectName, @subjectDescription, @subjectYearLevel); " +
                            "SELECT SCOPE_IDENTITY();"; // This query inserts a new subject into the Subjects table and retrieves the generated ID.
             try
