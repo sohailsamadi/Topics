@@ -191,7 +191,7 @@ namespace Topics.View
         }
         private static void InsertNewTopic()
         {
-            ViewAllTopics();
+            
             myconsoleView.DisplayMessage("Enter new topic's description:");
             string description = myconsoleView.GetInput();
             myconsoleView.DisplayMessage("Enter new topic's level:");

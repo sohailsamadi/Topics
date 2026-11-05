@@ -293,7 +293,7 @@ namespace Topics.Controller
         }
         public int InsertTopic(string description, int topicLevel, string topicSubject, int topicPages)
         {
-            string query = "INSERT INTO Topics (topicDescription, topicLevel, topicSubject, topicPages) " +
+            string query = "INSERT INTO dbo.Topic (Description, Level, TopicSubject, Pages) " +
                            "VALUES (@topicDescription, @topicLevel, @topicSubject, @topicPages); " +
                            "SELECT SCOPE_IDENTITY();"; 
             try
