@@ -396,17 +396,17 @@ namespace Topics.View
             ViewAllTeachers();
             myconsoleView.DisplayMessage("Enter teacher's ID to update:");
             int teacherId = myconsoleView.GetIntInput();
-            myconsoleView.DisplayMessage("Enter teachers's new firstname to update:");
+            myconsoleView.DisplayMessage("Enter teachers's firstname to update:");
             string newFirstName = myconsoleView.GetInput();
-            myconsoleView.DisplayMessage("Enter teachers's new lastname to update:");
+            myconsoleView.DisplayMessage("Enter teachers's lastname to update:");
             string newLastName = myconsoleView.GetInput();
-            myconsoleView.DisplayMessage("Enter teachers's new birthdate to update:");
+            myconsoleView.DisplayMessage("Enter teachers's birthdate to update:");
             DateTime newBirthdate = DateTime.Parse(myconsoleView.GetInput());
-            myconsoleView.DisplayMessage("Enter teachers's new field to update:");
+            myconsoleView.DisplayMessage("Enter teachers's field to update:");
             string newField = myconsoleView.GetInput();
-            myconsoleView.DisplayMessage("Enter teachers's new contact number to update:");
+            myconsoleView.DisplayMessage("Enter teachers's contact number to update:");
             int newContactNumber = myconsoleView.GetIntInput();
-            myconsoleView.DisplayMessage("Enter teachers's new email address to update:");
+            myconsoleView.DisplayMessage("Enter teachers's email address to update:");
             string newEmailAddress = myconsoleView.GetInput();
             int rowsAffected = storageManager.UpdateTeacher(teacherId, newFirstName, newLastName, newBirthdate, newField, newContactNumber, newEmailAddress);
             myconsoleView.DisplayMessage($"Rows affected: {rowsAffected}");
@@ -456,17 +456,17 @@ namespace Topics.View
         private static void InsertTeachers()
         {
             ViewAllTeachers();
-            myconsoleView.DisplayMessage("Enter teacher's new firstname to insert:");
+            myconsoleView.DisplayMessage("Enter new teacher's firstname to insert:");
             string teacherName = myconsoleView.GetInput();
-            myconsoleView.DisplayMessage("Enter teacher's new lastname:");
+            myconsoleView.DisplayMessage("Enter new teacher's lastname to insert:");
             string firstName = myconsoleView.GetInput();
-            myconsoleView.DisplayMessage("Enter teacher's new contactnumber:");
+            myconsoleView.DisplayMessage("Enter new teacher's contactnumber to insert:");
             int contactNumber = myconsoleView.GetIntInput();
-            myconsoleView.DisplayMessage("Enter teacher's new birthdate:");
+            myconsoleView.DisplayMessage("Enter new teacher's birthdate to insert:");
             DateTime birthdate = DateTime.Parse(myconsoleView.GetInput());
-            myconsoleView.DisplayMessage("Enter teacher's new email address:");
+            myconsoleView.DisplayMessage("Enter new teacher's email address to insert:");
             string emailAddress = myconsoleView.GetInput();
-            myconsoleView.DisplayMessage("Enter teacher's new field:");
+            myconsoleView.DisplayMessage("Enter new teacher's field to insert:");
             string field = myconsoleView.GetInput();
             int generatedID = storageManager.InsertTeacher(teacherName, firstName, birthdate, field, contactNumber, emailAddress);
             myconsoleView.DisplayMessage($"Teacher inserted. Generated ID: {generatedID}");
