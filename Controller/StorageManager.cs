@@ -466,13 +466,7 @@ namespace Topics.Controller
                 using (SqlCommand command = new SqlCommand(query, conn))
                 {
                     command.Parameters.AddWithValue("@teacherId", teacherID);
-                    //command.Parameters.AddWithValue("@firstName", firstName);
-                    //command.Parameters.AddWithValue("@lastName", lastName);
-                    //command.Parameters.AddWithValue("@birthdate", birthdate);
-                    //command.Parameters.AddWithValue("@field", field);
-                    //command.Parameters.AddWithValue("@contactNumber", contactNumber);
-                    //command.Parameters.AddWithValue("@emailAddress", emailAddress);
-                    //command.Parameters.AddWithValue("@teacherId", teacherID);
+                    
                     int rowsAffected = command.ExecuteNonQuery();
                     return rowsAffected;
                 }

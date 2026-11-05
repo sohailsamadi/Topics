@@ -303,13 +303,13 @@ namespace Topics.View
         private static void InsertNewStudents()
         {
             ViewAllStudents();
-            myconsoleView.DisplayMessage("Enter student's new first name:");
+            myconsoleView.DisplayMessage("Enter new student's first name to insert:");
             string firstName = myconsoleView.GetInput();
-            myconsoleView.DisplayMessage("Enter student's new last name:");
+            myconsoleView.DisplayMessage("Enter new student's last name to insert:");
             string lastName = myconsoleView.GetInput();
-            myconsoleView.DisplayMessage("Enter student's new age:");
+            myconsoleView.DisplayMessage("Enter new student's age to insert:");
             int age = myconsoleView.GetIntInput();
-            myconsoleView.DisplayMessage("Enter student's new birth date (yyyy-MM-dd):");
+            myconsoleView.DisplayMessage("Enter new student's birth date (yyyy-MM-dd) to insert:");
             string birthInput = myconsoleView.GetInput();
             if (!DateTime.TryParse(birthInput, out DateTime birthDate))
             {
@@ -317,11 +317,11 @@ namespace Topics.View
                 return;
             }
 
-            myconsoleView.DisplayMessage("Enter student's new gender:");
+            myconsoleView.DisplayMessage("Enter new student's gender to insert:");
             string gender = myconsoleView.GetInput();
-            myconsoleView.DisplayMessage("Enter student's new year level:");
+            myconsoleView.DisplayMessage("Enter new student's year level to insert:");
             int yearLevel = myconsoleView.GetIntInput();
-            myconsoleView.DisplayMessage("Enter student's new contact number (digits only):");
+            myconsoleView.DisplayMessage("Enter new student's contact number (digits only) to insert:");
             string contactInput = myconsoleView.GetInput();
             if (!long.TryParse(contactInput, out long contactNumber))
             {
@@ -329,7 +329,7 @@ namespace Topics.View
                 return;
             }
 
-            myconsoleView.DisplayMessage("Enter student's new email address:");
+            myconsoleView.DisplayMessage("Enter new student's email address to insert:");
             string emailAddress = myconsoleView.GetInput();
 
             int generatedID = storageManager.InsertStudent(
@@ -351,20 +351,6 @@ namespace Topics.View
             int rowsAffected;
             myconsoleView.DisplayMessage("Enter student's ID to delete:");
             int studentID = myconsoleView.GetIntInput();
-            //myconsoleView.DisplayMessage("Enter student's last name:");
-            //string lastName = myconsoleView.GetInput();
-            //myconsoleView.DisplayMessage("Enter student's age:");
-            //int age = myconsoleView.GetIntInput();
-            //myconsoleView.DisplayMessage("Enter student's birthdate (yyyy-MM-dd):");
-            //DateTime birthdate = DateTime.Parse(myconsoleView.GetInput());
-            //myconsoleView.DisplayMessage("Enter student's gender:");
-            //string gender = myconsoleView.GetInput();
-            //myconsoleView.DisplayMessage("Enter student's year level:");
-            //int yearLevel = myconsoleView.GetIntInput();
-            //myconsoleView.DisplayMessage("Enter student's contact number:");
-            //long contactNumber = myconsoleView.GetLongInput();
-            //myconsoleView.DisplayMessage("Enter student's email address:");
-            //string emailAddress = myconsoleView.GetInput();
 
             try
             {
@@ -375,9 +361,7 @@ namespace Topics.View
                 }
                 else
                 {
-
-                }
-                {
+                            
                     myconsoleView.DisplayMessage($"No student found with that StudentID'{studentID}'");
                 }
             }
@@ -432,18 +416,6 @@ namespace Topics.View
             ViewAllTeachers();
             myconsoleView.DisplayMessage("Enter the teacher's ID to delete:");
             int teacherID = myconsoleView.GetIntInput();
-            //myconsoleView.DisplayMessage("Enter the teacher's first name:");
-            //string firstName = myconsoleView.GetInput();
-            //myconsoleView.DisplayMessage("Enter the teacher's last name:");
-            //string lastName = myconsoleView.GetInput();
-            //myconsoleView.DisplayMessage("Enter the teacher's birthdate (yyyy-MM-dd):");
-            //DateTime birthdate = DateTime.Parse(myconsoleView.GetInput());
-            //myconsoleView.DisplayMessage("Enter the teacher's field:");
-            //string field = myconsoleView.GetInput();
-            //myconsoleView.DisplayMessage("Enter the teacher's contact number:");
-            //int contactNumber = myconsoleView.GetIntInput();
-            //myconsoleView.DisplayMessage("Enter the teacher's email address:");
-            //string emailAddress = myconsoleView.GetInput();
             int rowsAffected;
 
             try
@@ -534,13 +506,6 @@ namespace Topics.View
             int rowsAffected;
             myconsoleView.DisplayMessage("Enter the ID of the subject to delete:");
             int subjectID = myconsoleView.GetIntInput();
-            //myconsoleView.DisplayMessage("Enter the subject description:");
-            //string subjectDescription = myconsoleView.GetInput();
-            //myconsoleView.DisplayMessage("Enter the subject year level:");
-            //int subjectYearLevel = myconsoleView.GetIntInput();
-            //myconsoleView.DisplayMessage("Enter the subject ID:");
-            //int subjectID = myconsoleView.GetIntInput();
-
             try
             {
                 rowsAffected = storageManager.DeleteSubject(subjectID, "" /*subjectName*/, "" /*subjectDescription*/, 0 /*subjectYearLevel*/);
