@@ -124,9 +124,9 @@ namespace Topics.Controller
         public int UpdateStudent(int studentId, string newFirstName, string newLastName, int newAge,
             DateTime newBirthDate, string newGender, int newYearLevel, long newContactNumber, string newEmailAddress)
         {
-            string query = "UPDATE Students SET studentFirstname = @newFirstName, studentLastName" +
-                " = @newLastName, studentAge = @newAge, studentBirthDate = @newBirthDate, studentGender" +
-                " = @newGender, studentYearLevel = @newYearLevel, studentContactNumber = @newContactNumber, studentEmailAddress = @newEmailAddress WHERE studentId = @studentId";
+            string query = "UPDATE dbo.Student SET Firstname = @newFirstName, LastName" +
+                " = @newLastName,Age = @newAge, BirthDate = @newBirthDate, Gender" +
+                " = @newGender, YearLevel = @newYearLevel, ContactNumber = @newContactNumber, EmailAddress = @newEmailAddress WHERE studentId = @studentId";
             try
             {
                 using (SqlCommand command = new SqlCommand(query, conn))
