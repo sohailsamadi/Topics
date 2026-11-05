@@ -259,11 +259,11 @@ namespace Topics.View
             int studentId = myconsoleView.GetIntInput();
             myconsoleView.DisplayMessage("Enter student's first name to update:");
             string firstName = myconsoleView.GetInput();
-            myconsoleView.DisplayMessage("Enter student's new last name:");
+            myconsoleView.DisplayMessage("Enter student's last name to update:");
             string lastName = myconsoleView.GetInput();
-            myconsoleView.DisplayMessage("Enter student's new age:");
+            myconsoleView.DisplayMessage("Enter student's age to update:");
             int age = myconsoleView.GetIntInput();
-            myconsoleView.DisplayMessage("Enter student's new birth date (yyyy-MM-dd):");
+            myconsoleView.DisplayMessage("Enter student's birth date (yyyy-MM-dd) to update:");
             string birthInput = myconsoleView.GetInput();
             if (!DateTime.TryParse(birthInput, out DateTime birthDate))
             {
@@ -271,11 +271,11 @@ namespace Topics.View
                 return;
             }
 
-            myconsoleView.DisplayMessage("Enter student's new gender:");
+            myconsoleView.DisplayMessage("Enter student's gender to update:");
             string gender = myconsoleView.GetInput();
-            myconsoleView.DisplayMessage("Enter student's new year level:");
+            myconsoleView.DisplayMessage("Enter student's year level to update:");
             int yearLevel = myconsoleView.GetIntInput();
-            myconsoleView.DisplayMessage("Enter student's new contact number (digits only):");
+            myconsoleView.DisplayMessage("Enter student's contact number (digits only) to update:");
             string contactInput = myconsoleView.GetInput();
             if (!long.TryParse(contactInput, out long contactNumber))
             {
@@ -283,7 +283,7 @@ namespace Topics.View
                 return;
             }
 
-            myconsoleView.DisplayMessage("Enter student's new email address:");
+            myconsoleView.DisplayMessage("Enter student's email address to update:");
             string emailAddress = myconsoleView.GetInput();
 
             int rowsAffected = storageManager.UpdateStudent(
