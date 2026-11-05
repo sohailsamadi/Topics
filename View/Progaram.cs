@@ -209,17 +209,9 @@ namespace Topics.View
         {
             ViewAllTopics();
             int rowsAffected;
-           myconsoleView.DisplayMessage("Enter topics's ID to delete:");
+           myconsoleView.DisplayMessage("Enter topic ID to delete:");
             int topicId = myconsoleView.GetIntInput();
-            // collect the additional parameters required by StorageManager.DeleteTopic
-            //myconsoleView.DisplayMessage("Enter topic's description:");
-            //string topicDescription = myconsoleView.GetInput();
-            //myconsoleView.DisplayMessage("Enter topic's level:");
-            //int topicLevel = myconsoleView.GetIntInput();
-            //myconsoleView.DisplayMessage("Enter topic's subject:");
-            //string topicSubject = myconsoleView.GetInput();
-            //myconsoleView.DisplayMessage("Enter topic's pages:");
-            //int topicPages = myconsoleView.GetIntInput();
+           
 
             try
             {

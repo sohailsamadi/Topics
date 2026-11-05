@@ -319,18 +319,15 @@ namespace Topics.Controller
                 return -1; // Return -1 to indicate an error occurred during insertion.
             }
         }
-        public int DeleteTopic(int topicId)
+        public int DeleteTopic(int TopicID)
         {
-            string query = "DELETE FROM Topics WHERE topicId = @topicId";
+            string query = "DELETE FROM Topic WHERE dbo.Topic.TopicID=@TopicID ";
             try
             {
                 using (SqlCommand command = new SqlCommand(query, conn))
                 {
-                    command.Parameters.AddWithValue("@topicId", topicId);
-                    //command.Parameters.AddWithValue("@TopicDescription", TopicDescription);
-                    //command.Parameters.AddWithValue("@TopicLevel", TopicLevel);
-                    //command.Parameters.AddWithValue("@TopicSubject", TopicSubject);
-                    //command.Parameters.AddWithValue("@TopicPages", TopicPages);
+                    command.Parameters.AddWithValue("@TopicID", TopicID);
+
                     int rowsAffected = command.ExecuteNonQuery();
                     return rowsAffected;
                 }
