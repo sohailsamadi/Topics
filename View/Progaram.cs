@@ -176,8 +176,8 @@ namespace Topics.View
         private static void UpdateTopicsName()
         {
             ViewAllTopics();
-            myconsoleView.DisplayMessage("Enter topic's new name to update:");
-            string TopicName = myconsoleView.GetInput();
+            myconsoleView.DisplayMessage("Enter topic's ID to update:");
+            int topicID = myconsoleView.GetIntInput();
             myconsoleView.DisplayMessage("Enter topic's new description:");
             string TopicDescription = myconsoleView.GetInput();
             myconsoleView.DisplayMessage("Enter topic's new level:");
@@ -186,14 +186,12 @@ namespace Topics.View
             int TopicSubject = myconsoleView.GetIntInput();
             myconsoleView.DisplayMessage("Enter topic's new pages:");
             int TopicPages = myconsoleView.GetIntInput();
-            int rowsAffected = storageManager.UpdateTopic(TopicName, TopicDescription, TopicLevel, TopicSubject, TopicPages);
+            int rowsAffected = storageManager.UpdateTopic(topicID, TopicDescription, TopicLevel, TopicSubject, TopicPages);
             myconsoleView.DisplayMessage($"Rows affected: {rowsAffected}");
         }
         private static void InsertNewTopic()
         {
             ViewAllTopics();
-            myconsoleView.DisplayMessage("Enter new topics's name to insert:");
-            string topicName = myconsoleView.GetInput();
             myconsoleView.DisplayMessage("Enter new topic's description:");
             string description = myconsoleView.GetInput();
             myconsoleView.DisplayMessage("Enter new topic's level:");
@@ -202,7 +200,7 @@ namespace Topics.View
             string topicSubject = myconsoleView.GetInput();
             myconsoleView.DisplayMessage("Enter new topic's pages:");
             int topicPages = myconsoleView.GetIntInput();
-            int generatedID = storageManager.InsertTopic(topicName, description, topicLevel, topicSubject, topicPages);
+            int generatedID = storageManager.InsertTopic( description, topicLevel, topicSubject, topicPages);
             myconsoleView.DisplayMessage($"Topic inserted. Generated ID: {generatedID}");
         }
 
@@ -211,21 +209,21 @@ namespace Topics.View
         {
             ViewAllTopics();
             int rowsAffected;
-            myconsoleView.DisplayMessage("Enter topic's name to delete:");
-            string topicName = myconsoleView.GetInput();            
+           myconsoleView.DisplayMessage("Enter topics's ID to delete:");
+            int topicId = myconsoleView.GetIntInput();
             // collect the additional parameters required by StorageManager.DeleteTopic
-            myconsoleView.DisplayMessage("Enter topic's description:");
-            string topicDescription = myconsoleView.GetInput();
-            myconsoleView.DisplayMessage("Enter topic's level:");
-            int topicLevel = myconsoleView.GetIntInput();
-            myconsoleView.DisplayMessage("Enter topic's subject:");
-            string topicSubject = myconsoleView.GetInput();
-            myconsoleView.DisplayMessage("Enter topic's pages:");
-            int topicPages = myconsoleView.GetIntInput();
+            //myconsoleView.DisplayMessage("Enter topic's description:");
+            //string topicDescription = myconsoleView.GetInput();
+            //myconsoleView.DisplayMessage("Enter topic's level:");
+            //int topicLevel = myconsoleView.GetIntInput();
+            //myconsoleView.DisplayMessage("Enter topic's subject:");
+            //string topicSubject = myconsoleView.GetInput();
+            //myconsoleView.DisplayMessage("Enter topic's pages:");
+            //int topicPages = myconsoleView.GetIntInput();
 
             try
             {
-                rowsAffected = storageManager.DeleteTopic(topicName, topicDescription, topicLevel, topicSubject, topicPages);
+                rowsAffected = storageManager.DeleteTopic(topicId);
                 if (rowsAffected > 0)
                 {
                     myconsoleView.DisplayMessage($"Rows affected: {rowsAffected}");
@@ -265,6 +263,8 @@ namespace Topics.View
         private static void UpdateStudentsByName()
         {
             ViewAllStudents();
+            myconsoleView.DisplayMessage("Enter student's ID to update:");
+            int studentId = myconsoleView.GetIntInput();
             myconsoleView.DisplayMessage("Enter student's first name to update:");
             string firstName = myconsoleView.GetInput();
             myconsoleView.DisplayMessage("Enter student's new last name:");
@@ -295,6 +295,7 @@ namespace Topics.View
             string emailAddress = myconsoleView.GetInput();
 
             int rowsAffected = storageManager.UpdateStudent(
+                studentId,
                 firstName,
                 lastName,
                 age,
@@ -417,6 +418,8 @@ namespace Topics.View
         private static void UpdateTeachers()
         {
             ViewAllTeachers();
+            myconsoleView.DisplayMessage("Enter teacher's ID to update:");
+            int teacherId = myconsoleView.GetIntInput();
             myconsoleView.DisplayMessage("Enter teachers's new firstname to update:");
             string newFirstName = myconsoleView.GetInput();
             myconsoleView.DisplayMessage("Enter teachers's new lastname to update:");
@@ -429,7 +432,7 @@ namespace Topics.View
             int newContactNumber = myconsoleView.GetIntInput();
             myconsoleView.DisplayMessage("Enter teachers's new email address to update:");
             string newEmailAddress = myconsoleView.GetInput();
-            int rowsAffected = storageManager.UpdateTeacher( newFirstName, newLastName, newBirthdate, newField, newContactNumber, newEmailAddress);
+            int rowsAffected = storageManager.UpdateTeacher(teacherId, newFirstName, newLastName, newBirthdate, newField, newContactNumber, newEmailAddress);
             myconsoleView.DisplayMessage($"Rows affected: {rowsAffected}");
         }
         private static void DeleteTeachersByID()

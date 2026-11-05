@@ -121,7 +121,7 @@ namespace Topics.Controller
                 return studentsList.Count;
             }
         }
-        public int UpdateStudent( string newFirstName, string newLastName, int newAge,
+        public int UpdateStudent(int studentId, string newFirstName, string newLastName, int newAge,
             DateTime newBirthDate, string newGender, int newYearLevel, long newContactNumber, string newEmailAddress)
         {
             string query = "UPDATE Students SET studentFirstname = @newFirstName, studentLastName" +
@@ -131,6 +131,7 @@ namespace Topics.Controller
             {
                 using (SqlCommand command = new SqlCommand(query, conn))
                 {
+                    command.Parameters.AddWithValue("@studentId", studentId);
                     command.Parameters.AddWithValue("@newFirstName", newFirstName);
                     command.Parameters.AddWithValue("@newLastName", newLastName);
                     command.Parameters.AddWithValue("@newAge", newAge);
@@ -221,7 +222,7 @@ namespace Topics.Controller
                         {
                             Model.TopicForSubjects topic = new Model.TopicForSubjects()
                             {
-                                //TopicName = reader.GetString(0),
+                                TopicID = reader.GetInt32(0),
                                 TopicDescription = reader.GetString(1),
                                 TopicSubject = reader.GetInt32(2),
                                 Level = reader.GetInt16(3),
@@ -263,18 +264,18 @@ namespace Topics.Controller
                 return topicsList.Count;
             }
         }
-        public int UpdateTopic( string newTopicName, string newTopicDescription, int newTopicLevel, int newTopicSubject, int newTopicPages)
+        public int UpdateTopic( int topicId, string newTopicDescription, int newTopicLevel, int newTopicSubject, int newTopicPages)
         {
-            string query = "UPDATE dbo.Topics SET topicName = @newTopicName, topicDescription = @newTopicDescription, topicLevel = @newTopicLevel, topicSubject = @newTopicSubject, topicPages = @newTopicPages WHERE topicId = @topicId";
+            string query = "UPDATE dbo.Topic SET Description = @newTopicDescription, Level = @newTopicLevel, TopicSubject = @newTopicSubject, Pages = @newTopicPages WHERE topicId = @topicId";
             try
             {
                 using (SqlCommand command = new SqlCommand(query, conn))
                 {
-                    command.Parameters.AddWithValue("@newTopicName", newTopicName);
                     command.Parameters.AddWithValue("@newTopicDescription", newTopicDescription);
                     command.Parameters.AddWithValue("@newTopicLevel", newTopicLevel);
                     command.Parameters.AddWithValue("@newTopicSubject", newTopicSubject);
                     command.Parameters.AddWithValue("@newTopicPages", newTopicPages);
+                    command.Parameters.AddWithValue("@topicId", topicId);
                     int rowsAffected = command.ExecuteNonQuery();
                     return rowsAffected;
                 }
@@ -290,16 +291,15 @@ namespace Topics.Controller
                 return 0;
             }
         }
-        public int InsertTopic(string topicName, string description, int topicLevel, string topicSubject, int topicPages)
+        public int InsertTopic(string description, int topicLevel, string topicSubject, int topicPages)
         {
-            string query = "INSERT INTO Topics (topicName, topicDescription, topicLevel, topicSubject, topicPages) " +
-                           "VALUES (@topicName, @topicDescription, @topicLevel, @topicSubject, @topicPages); " +
+            string query = "INSERT INTO Topics (topicDescription, topicLevel, topicSubject, topicPages) " +
+                           "VALUES (@topicDescription, @topicLevel, @topicSubject, @topicPages); " +
                            "SELECT SCOPE_IDENTITY();"; 
             try
             {
                 using (SqlCommand command = new SqlCommand(query, conn))
                 {
-                    command.Parameters.AddWithValue("@topicName", topicName);
                     command.Parameters.AddWithValue("@topicDescription", description);
                     command.Parameters.AddWithValue("@topicLevel", topicLevel);
                     command.Parameters.AddWithValue("@topicSubject", topicSubject);
@@ -319,18 +319,18 @@ namespace Topics.Controller
                 return -1; // Return -1 to indicate an error occurred during insertion.
             }
         }
-        public int DeleteTopic(string TopicName, string TopicDescription, int TopicLevel, string TopicSubject, int TopicPages)
+        public int DeleteTopic(int topicId)
         {
-            string query = "DELETE FROM Topics WHERE topicName = @TopicName AND topicDescription = @TopicDescription AND topicLevel = @TopicLevel AND topicSubject = @TopicSubject AND topicPages = @TopicPages";
+            string query = "DELETE FROM Topics WHERE topicId = @topicId";
             try
             {
                 using (SqlCommand command = new SqlCommand(query, conn))
                 {
-                    command.Parameters.AddWithValue("@TopicName", TopicName);
-                    command.Parameters.AddWithValue("@TopicDescription", TopicDescription);
-                    command.Parameters.AddWithValue("@TopicLevel", TopicLevel);
-                    command.Parameters.AddWithValue("@TopicSubject", TopicSubject);
-                    command.Parameters.AddWithValue("@TopicPages", TopicPages);
+                    command.Parameters.AddWithValue("@topicId", topicId);
+                    //command.Parameters.AddWithValue("@TopicDescription", TopicDescription);
+                    //command.Parameters.AddWithValue("@TopicLevel", TopicLevel);
+                    //command.Parameters.AddWithValue("@TopicSubject", TopicSubject);
+                    //command.Parameters.AddWithValue("@TopicPages", TopicPages);
                     int rowsAffected = command.ExecuteNonQuery();
                     return rowsAffected;
                 }
@@ -405,7 +405,7 @@ namespace Topics.Controller
                 return teachersList.Count;
             }
         }
-        public int UpdateTeacher( string newFirstName, string newLastName, DateTime newBirthdate,
+        public int UpdateTeacher(int teacherId, string newFirstName, string newLastName, DateTime newBirthdate,
             string newField, int newContactNumber, string newEmailAddress)
         {
             string query = "UPDATE Teachers SET TeacherFirstName = @newFirstName, TeacherLastName = @newLastName, TeacherBirthdate = @newBirthdate, TeacherField = @newField, TeacherContactNumber = @newContactNumber, TeacherEmailAddress = @newEmailAddress WHERE TeacherId = @teacherId";
@@ -413,6 +413,7 @@ namespace Topics.Controller
             {
                 using (SqlCommand command = new SqlCommand(query, conn))
                 {
+                    command.Parameters.AddWithValue("@teacherId", teacherId);
                     command.Parameters.AddWithValue("@newFirstName", newFirstName);
                     command.Parameters.AddWithValue("@newLastName", newLastName);
                     command.Parameters.AddWithValue("@newBirthdate", newBirthdate);

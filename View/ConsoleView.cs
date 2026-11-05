@@ -55,7 +55,7 @@ namespace Topics.View
         {
             foreach (Model.TopicForSubjects topic in topicslist)
             {
-                Console.WriteLine($"Level: {topic.Level}, Description: {topic.TopicDescription}," +
+                Console.WriteLine($"ID: {topic.TopicID}, Level: {topic.Level}, Description: {topic.TopicDescription}," +
                     $" Subject: {topic.TopicSubject}, Pages: {topic.TopicPages}");
             }
         
