@@ -499,7 +499,7 @@ namespace Topics.Controller
                                 SubjectID = reader.GetInt32(0),
                                 SubjectName = reader.GetString(1),
                                 SubjectDescription = reader.GetString(2),
-                                SubjectYearLevel = reader.GetString(3)
+                                SubjectLevel = reader.GetString(3)
                             };
                             subjectsList.Add(subject);
                         }
@@ -531,14 +531,14 @@ namespace Topics.Controller
                 foreach (Subjects subject in subjectsList)
                 {
                     Console.WriteLine($"ID: {subject.SubjectID}, Name: {subject.SubjectName}," +
-                        $" Description: {subject.SubjectDescription}, Year Level: {subject.SubjectYearLevel}");
+                        $" Description: {subject.SubjectDescription}, Level: {subject.SubjectLevel}");
                 }
                 return subjectsList.Count;
             }
         }
-        public int UpdateSubject(int subjectID, string newSubjectName, string newSubjectDescription, string newSubjectYearLevel)
+        public int UpdateSubject(int subjectID, string newSubjectName, string newSubjectDescription, string newSubjectLevel)
         {
-            string query = "UPDATE dbo.Subjects SET Name = @newSubjectName,Description = @newSubjectDescription,YearLevel = @newSubjectYearLevel WHERE SubjectID = @subjectID";
+            string query = "UPDATE dbo.Subjects SET Name = @newSubjectName,Description = @newSubjectDescription,Level = @newSubjectLevel WHERE SubjectID = @subjectID";
             try
             {
                 using (SqlCommand command = new SqlCommand(query, conn))
@@ -546,7 +546,7 @@ namespace Topics.Controller
                     command.Parameters.AddWithValue("@subjectID", subjectID);
                     command.Parameters.AddWithValue("@newSubjectName", newSubjectName);
                     command.Parameters.AddWithValue("@newSubjectDescription", newSubjectDescription);
-                    command.Parameters.AddWithValue("@newSubjectYearLevel", newSubjectYearLevel);
+                    command.Parameters.AddWithValue("@newSubjectLevel", newSubjectLevel);
                     int rowsAffected = command.ExecuteNonQuery();
                     return rowsAffected;
                 }
@@ -562,10 +562,10 @@ namespace Topics.Controller
                 return 0;
             }
         }
-        public int InsertSubject(string subjectName, string subjectDescription, int subjectYearLevel)
+        public int InsertSubject(string subjectName, string subjectDescription, int subjectLevel)
         {
-            string query = "INSERT INTO dbo.Subjects (Name, Description, YearLevel) " +
-                           "VALUES (@subjectName, @subjectDescription, @subjectYearLevel); " +
+            string query = "INSERT INTO dbo.Subjects (Name, Description, Level) " +
+                           "VALUES (@subjectName, @subjectDescription, @subjectLevel); " +
                            "SELECT SCOPE_IDENTITY();"; // This query inserts a new subject into the Subjects table and retrieves the generated ID.
             try
             {
@@ -573,7 +573,7 @@ namespace Topics.Controller
                 {
                     command.Parameters.AddWithValue("@subjectName", subjectName);
                     command.Parameters.AddWithValue("@subjectDescription", subjectDescription);
-                    command.Parameters.AddWithValue("@subjectYearLevel", subjectYearLevel);
+                    command.Parameters.AddWithValue("@subjectLevel", subjectLevel);
                     object result = command.ExecuteScalar();
                     return Convert.ToInt32(result);
                 }
@@ -584,7 +584,7 @@ namespace Topics.Controller
                 return 0;
             }
         }
-        public int DeleteSubject(int subjectID, string subjectName, string subjectDescription, int subjectYearLevel)
+        public int DeleteSubject(int subjectID, string subjectName, string subjectDescription, int subjectLevel)
         {
             string query = "DELETE FROM Subjects WHERE SubjectID = @subjectID";
             try
@@ -594,7 +594,7 @@ namespace Topics.Controller
                     command.Parameters.AddWithValue("@subjectID", subjectID);
                     command.Parameters.AddWithValue("@subjectName", subjectName);
                     command.Parameters.AddWithValue("@subjectDescription", subjectDescription);
-                    command.Parameters.AddWithValue("@subjectYearLevel", subjectYearLevel);
+                    command.Parameters.AddWithValue("@subjectLevel", subjectLevel);
                     int rowsAffected = command.ExecuteNonQuery();
                     return rowsAffected;
                 }

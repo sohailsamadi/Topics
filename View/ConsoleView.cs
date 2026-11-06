@@ -97,7 +97,7 @@ namespace Topics.View
             foreach (Subjects subject in subjectsList)
             {
                 Console.WriteLine($"ID: {subject.SubjectID}, Name: {subject.SubjectName}," +
-                    $" Description: {subject.SubjectDescription}, Year Level: {subject.SubjectYearLevel}");
+                    $" Description: {subject.SubjectDescription}, Level: {subject.SubjectLevel}");
             }
         }
 

@@ -485,9 +485,9 @@ namespace Topics.View
             string subjectName = myconsoleView.GetInput();
             myconsoleView.DisplayMessage("Enter subject's description to update:");
             string subjectDescription = myconsoleView.GetInput();
-            myconsoleView.DisplayMessage("Enter subject's year level to update:");
-            string subjectYearLevel = myconsoleView.GetInput();
-            int rowsAffected = storageManager.UpdateSubject(subjectID, subjectName, subjectDescription, subjectYearLevel);
+            myconsoleView.DisplayMessage("Enter subject's level to update:");
+            string subjectLevel = myconsoleView.GetInput();
+            int rowsAffected = storageManager.UpdateSubject(subjectID, subjectName, subjectDescription, subjectLevel);
             myconsoleView.DisplayMessage($"Rows affected: {rowsAffected}");
         }
         private static void InsertSubjects()
