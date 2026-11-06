@@ -405,7 +405,7 @@ namespace Topics.Controller
         public int UpdateTeacher(int teacherId, string newFirstName, string newLastName, DateTime newBirthdate,
             string newField, int newContactNumber, string newEmailAddress)
         {
-            string query = "UPDATE dbo.Teachers SET FirstName = @newFirstName, LastName = @newLastName, Birthdate = @newBirthdate, Field = @newField, ContactNumber = @newContactNumber, EmailAddress = @newEmailAddress WHERE TeacherId = @teacherId";
+            string query = "UPDATE dbo.Teacher SET FirstName = @newFirstName, LastName = @newLastName, Birthdate = @newBirthdate, Field = @newField, ContactNumber = @newContactNumber, EmailAddress = @newEmailAddress WHERE TeacherId = @teacherId";
             try
             {
                 using (SqlCommand command = new SqlCommand(query, conn))
@@ -435,7 +435,7 @@ namespace Topics.Controller
         public int InsertTeacher(string firstName, string lastName, DateTime birthdate, string field,
             int contactNumber, string emailAddress)
         {
-            string query = "INSERT INTO dbo.Teachers (FirstName, LastName, Birthdate, Field, ContactNumber, EmailAddress) " +
+            string query = "INSERT INTO dbo.Teacher (FirstName, LastName, Birthdate, Field, ContactNumber, EmailAddress) " +
                            "VALUES (@firstName, @lastName, @birthdate, @field, @contactNumber, @emailAddress); " +
                            "SELECT SCOPE_IDENTITY();"; // This query inserts a new teacher into the Teachers table and retrieves the generated ID.
             try

@@ -479,11 +479,11 @@ namespace Topics.View
         private static void UpdateSubjects()
         {
             ViewAllSubjects();
-            myconsoleView.DisplayMessage("Enter new subject name:");
+            myconsoleView.DisplayMessage("Enter subject's name to update:");
             string subjectName = myconsoleView.GetInput();
-            myconsoleView.DisplayMessage("Enter new subject description:");
+            myconsoleView.DisplayMessage("Enter subject's description to update:");
             string subjectDescription = myconsoleView.GetInput();
-            myconsoleView.DisplayMessage("Enter new subject year level:");
+            myconsoleView.DisplayMessage("Enter subject's year level to update:");
             string subjectYearLevel = myconsoleView.GetInput();
             int rowsAffected = storageManager.UpdateSubject( subjectName, subjectDescription, subjectYearLevel);
             myconsoleView.DisplayMessage($"Rows affected: {rowsAffected}");
@@ -491,11 +491,11 @@ namespace Topics.View
         private static void InsertSubjects()
         {
             ViewAllSubjects();
-            myconsoleView.DisplayMessage("Enter the new subject name:");
+            myconsoleView.DisplayMessage("Enter the subject's name to insert:");
             string subjectName = myconsoleView.GetInput();
-            myconsoleView.DisplayMessage("Enter the new subject description:");
+            myconsoleView.DisplayMessage("Enter the subject description to insert:");
             string subjectDescription = myconsoleView.GetInput();
-            myconsoleView.DisplayMessage("Enter the new subject year level:");
+            myconsoleView.DisplayMessage("Enter the subject year level to insert:");
             int subjectYearLevel = myconsoleView.GetIntInput();
             int generatedID = storageManager.InsertSubject(subjectName, subjectDescription, subjectYearLevel);
             myconsoleView.DisplayMessage($"Subject inserted. Generated ID: {generatedID}");
