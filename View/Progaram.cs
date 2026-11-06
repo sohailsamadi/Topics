@@ -479,13 +479,15 @@ namespace Topics.View
         private static void UpdateSubjects()
         {
             ViewAllSubjects();
+            myconsoleView.DisplayMessage("Enter subject's ID to update:");
+            int subjectID = myconsoleView.GetIntInput();
             myconsoleView.DisplayMessage("Enter subject's name to update:");
             string subjectName = myconsoleView.GetInput();
             myconsoleView.DisplayMessage("Enter subject's description to update:");
             string subjectDescription = myconsoleView.GetInput();
             myconsoleView.DisplayMessage("Enter subject's year level to update:");
             string subjectYearLevel = myconsoleView.GetInput();
-            int rowsAffected = storageManager.UpdateSubject( subjectName, subjectDescription, subjectYearLevel);
+            int rowsAffected = storageManager.UpdateSubject(subjectID, subjectName, subjectDescription, subjectYearLevel);
             myconsoleView.DisplayMessage($"Rows affected: {rowsAffected}");
         }
         private static void InsertSubjects()
