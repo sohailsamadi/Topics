@@ -27,7 +27,7 @@ namespace Topics.View
             Console.WriteLine("2 Update Students");
             Console.WriteLine("3 Delete Students");
             Console.WriteLine("4 Insert Students");
-            Console.WriteLine("5 Exit");
+            Console.WriteLine("5 Back to Main Menu");
             Console.WriteLine("Select an option:");
         }
         public void DisplayStudents(List<Students> studentsList)
@@ -48,7 +48,7 @@ namespace Topics.View
             Console.WriteLine("2 Update Topics");
             Console.WriteLine("3 Delete Topics");
             Console.WriteLine("4 Insert Topics");
-            Console.WriteLine("5 Exit");
+            Console.WriteLine("5 Back to Main Menu");
             Console.WriteLine("Select an option:");
         }
         public void DisplayTopics(List<Model.TopicForSubjects> topicslist)
@@ -67,7 +67,7 @@ namespace Topics.View
             Console.WriteLine("2 Update Teachers");
             Console.WriteLine("3 Delete Teachers");
             Console.WriteLine("4 Insert Teachers");
-            Console.WriteLine("5 Exit");
+            Console.WriteLine("5 Back to Main Menu");
             Console.WriteLine("Select an option:");
         }
         public void DisplayTeachers(List<Teachers> teachersList)
@@ -88,7 +88,11 @@ namespace Topics.View
             Console.WriteLine("2 Update Subjects");
             Console.WriteLine("3 Delete Subjects");
             Console.WriteLine("4 Insert Subjects");
-            Console.WriteLine("5 Exit");
+            Console.WriteLine("5 Assign Subject to Teacher");
+            Console.WriteLine("6 Assign Subject to Student");
+            Console.WriteLine("7 View Teachers Assigned to Subject");
+            Console.WriteLine("8 View Students Assigned to Subject");
+            Console.WriteLine("9 Back to Main Menu");
             Console.WriteLine("Select an option:");
         }
         public void DisplaySubjects(List<Subjects> subjectsList)

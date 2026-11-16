@@ -538,7 +538,7 @@ namespace Topics.Controller
         }
         public int UpdateSubject(int subjectID, string newSubjectName, string newSubjectDescription, string newSubjectLevel)
         {
-            string query = "UPDATE dbo.Subjects SET Name = @newSubjectName,Description = @newSubjectDescription,Level = @newSubjectLevel WHERE SubjectID = @subjectID";
+            string query = "UPDATE dbo.Subjects SET SubjectName = @newSubjectName,Description = @newSubjectDescription,Level = @newSubjectLevel WHERE SubjectID = @subjectID";
             try
             {
                 using (SqlCommand command = new SqlCommand(query, conn))
@@ -564,7 +564,7 @@ namespace Topics.Controller
         }
         public int InsertSubject(string subjectName, string subjectDescription, int subjectLevel)
         {
-            string query = "INSERT INTO dbo.Subjects (Name, Description, Level) " +
+            string query = "INSERT INTO dbo.Subjects (SubjectName, Description, Level) " +
                            "VALUES (@subjectName, @subjectDescription, @subjectLevel); " +
                            "SELECT SCOPE_IDENTITY();"; // This query inserts a new subject into the Subjects table and retrieves the generated ID.
             try
@@ -584,7 +584,7 @@ namespace Topics.Controller
                 return 0;
             }
         }
-        public int DeleteSubject(int subjectID, string subjectName, string subjectDescription, int subjectLevel)
+        public int DeleteSubject(int subjectID)
         {
             string query = "DELETE FROM Subjects WHERE SubjectID = @subjectID";
             try
@@ -592,9 +592,6 @@ namespace Topics.Controller
                 using (SqlCommand command = new SqlCommand(query, conn))
                 {
                     command.Parameters.AddWithValue("@subjectID", subjectID);
-                    command.Parameters.AddWithValue("@subjectName", subjectName);
-                    command.Parameters.AddWithValue("@subjectDescription", subjectDescription);
-                    command.Parameters.AddWithValue("@subjectLevel", subjectLevel);
                     int rowsAffected = command.ExecuteNonQuery();
                     return rowsAffected;
                 }
@@ -610,6 +607,132 @@ namespace Topics.Controller
                 return 0;
             }
 
+        }
+      public int InsertSubjecttoTeacher(int teacherID, int subjectID)
+        {
+            string query = "INSERT INTO dbo.TeacherSubject (TeacherID, SubjectID) " +
+                           "VALUES (@teacherID, @subjectID); " +
+                           "SELECT SCOPE_IDENTITY();"; // This query inserts a new record into the TeacherSubject table and retrieves the generated ID.
+            try
+            {
+                using (SqlCommand command = new SqlCommand(query, conn))
+                {
+                    command.Parameters.AddWithValue("@teacherID", teacherID);
+                    command.Parameters.AddWithValue("@subjectID", subjectID);
+                    object result = command.ExecuteScalar();
+                    return Convert.ToInt32(result);
+                }
+            }
+            catch (SqlException ex)
+            {
+                Console.WriteLine($"SQL Error: {ex.Message}");
+                return 0;
+            }
+        }
+        public int InsertSubjecttoStudent(int studentID, int subjectID)
+        {
+            string query = "INSERT INTO dbo.StudentSubject (StudentID, SubjectID) " +
+                           "VALUES (@studentID, @subjectID); " +
+                           "SELECT SCOPE_IDENTITY();"; // This query inserts a new record into the StudentSubject table and retrieves the generated ID.
+            try
+            {
+                using (SqlCommand command = new SqlCommand(query, conn))
+                {
+                    command.Parameters.AddWithValue("@studentID", studentID);
+                    command.Parameters.AddWithValue("@subjectID", subjectID);
+                    object result = command.ExecuteScalar();
+                    return Convert.ToInt32(result);
+                }
+            }
+            catch (SqlException ex)
+            {
+                Console.WriteLine($"SQL Error: {ex.Message}");
+                return 0;
+            }
+        }
+        public List<Teachers> GetTeachersAssignedToSubject(int subjectID)
+        {
+            List<Teachers> teachersList = new List<Teachers>();
+            string query = "SELECT t.TeacherID, t.FirstName, t.LastName, t.Birthdate, t.Field, t.ContactNumber, t.EmailAddress " +
+                           "FROM dbo.Teacher t ,dbo.Subjects s,dbo.TeacherSubject ts " +
+                           "WHERE ts.TeacherID = t.TeacherID AND s.SubjectID = ts.SubjectID AND s.SubjectID = @subjectID";
+            try
+            {
+                using (SqlCommand command = new SqlCommand(query, conn))
+                {
+                    command.Parameters.AddWithValue("@subjectID", subjectID);
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            Teachers teacher = new Teachers()
+                            {
+                                TeacherID = reader.GetInt32(0),
+                                TeacherFirstName = reader.GetString(1),
+                                TeacherLastName = reader.GetString(2),
+                                TeacherBirthdate = reader.GetDateTime(3),
+                                TeacherField = reader.GetString(4),
+                                TeacherContactNumber = reader.GetString(5),
+                                TeacherEmailAddress = reader.GetString(6)
+                            };
+                            teachersList.Add(teacher);
+                        }
+                        reader.Close();
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                Console.WriteLine($"SQL Error: {ex.Message}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error retrieving teachers assigned to subject: {ex.Message}");
+            }
+            return teachersList;
+        }
+        public List<Students> GetStudentsAssignedToSubject(int subjectID)
+        {
+            List<Students> studentsList = new List<Students>();
+            string query = "SELECT  s.studentID, s.FirstName, s.LastName, s.Age, s.BirthDate, s.Gender, s.YearLevel, s.ContactNumber, s.EmailAddress " +
+                           "FROM dbo.Student s, dbo.StudentSubject ss, dbo.Subjects sub " +
+                            "WHERE ss.SubjectID = @subjectID AND ss.StudentID = s.studentID AND ss.SubjectID = sub.SubjectID";
+            try
+            {
+                using (SqlCommand command = new SqlCommand(query, conn))
+                {
+                    command.Parameters.AddWithValue("@subjectID", subjectID);
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            Students student = new Students()
+                            {
+                                studentID = reader.GetInt32(0),
+                                studentFirstName = reader.GetString(1),
+                                studentLastName = reader.GetString(2),
+                                studentAge = reader.GetInt32(3),
+                                studentBirthDate = reader.GetDateTime(4),
+                                studentGender = reader.GetString(5),
+                                studentYearLevel = reader.GetInt32(6),
+                                studentContactNumber = reader.GetString(7),
+                                studentEmailAddress = reader.GetString(8)
+                            };
+                            studentsList.Add(student);
+                        }
+                        reader.Close();
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                Console.WriteLine($"SQL Error: {ex.Message}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error retrieving students assigned to subject: {ex.Message}");
+            }
+            return studentsList;
         }
     }
 }

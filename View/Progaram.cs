@@ -48,6 +48,9 @@ namespace Topics.View
                         myconsoleView.DisplaySubjectsMenu();
                         choiceSubjectMenu = myconsoleView.GetInput();
                         break;
+                    case "5":
+                        Console.Clear();
+                        break;
                 }
                 // Topics menu
                 myconsoleView.DisplayMessage("Select an option: ");
@@ -70,7 +73,7 @@ namespace Topics.View
                     case null:
                         break;
                     case "5":
-                        exit = true;
+                        Console.Clear();
                         break;
                     default:
                         myconsoleView.DisplayMessage("Invalid option. Please try again.");
@@ -99,7 +102,7 @@ namespace Topics.View
                     case null:
                         break;
                     case "5":
-                        exit = true;
+                        Console.Clear();
                         break;
                     default:
                         myconsoleView.DisplayMessage("Invalid option. Please try again.");
@@ -125,7 +128,7 @@ namespace Topics.View
                     case null:
                         break;
                     case "5":
-                        exit = true;
+                        Console.Clear();
                         break;
                     default:
                         myconsoleView.DisplayMessage("Invalid option. Please try again.");
@@ -148,10 +151,22 @@ namespace Topics.View
                     case "4":
                         InsertSubjects();
                         break;
+                    case "5":
+                        assignSubjectToTeacher();
+                        break;
+                     case "6":
+                        assignSubjectToStudent();
+                        break;
+                        case "7":
+                        ViewTeachersasignedToSubject();
+                        break;
+                        case "8":
+                        viewStudentassignedToSubject();
+                        break;
                     case null:
                         break;
-                    case "5":
-                        exit = true;
+                    case "9":
+                        Console.Clear();
                         break;
                     default:
                         myconsoleView.DisplayMessage("Invalid option. Please try again.");
@@ -166,6 +181,53 @@ namespace Topics.View
                 choiceTeacherMenu = null;
                 choiceSubjectMenu = null;
             }// end while
+        }
+
+        private static void viewStudentassignedToSubject()
+        {
+            ViewAllSubjects();
+            myconsoleView.DisplayMessage("Enter the subject ID to view assigned students:");
+            int subjectID = myconsoleView.GetIntInput();
+            List<Students> studentsList = storageManager.GetStudentsAssignedToSubject(subjectID);
+            myconsoleView.DisplayStudents(studentsList);
+        }
+
+        private static void ViewTeachersasignedToSubject()
+        {
+            ViewAllSubjects();
+            myconsoleView.DisplayMessage("Enter the subject ID to view assigned teachers:");
+            int subjectID = myconsoleView.GetIntInput();
+            List<Teachers> teachersList = storageManager.GetTeachersAssignedToSubject(subjectID);
+            myconsoleView.DisplayTeachers(teachersList);
+        }
+
+        private static void assignSubjectToStudent()
+        {
+          ViewAllSubjects();
+            myconsoleView.DisplayMessage("Enter the subject ID to assign:");
+            int subjectID = myconsoleView.GetIntInput();
+            Console.Clear();
+            ViewAllStudents();
+            myconsoleView.DisplayMessage("Subject ID selected: " + subjectID);
+            myconsoleView.DisplayMessage("Enter the student ID to assign:");
+            int studentID = myconsoleView.GetIntInput();
+            int rowsAffected = storageManager.InsertSubjecttoStudent(studentID, subjectID);
+            myconsoleView.DisplayMessage($"Rows affected: {rowsAffected}");
+        }
+
+        private static void assignSubjectToTeacher()
+        {
+            ViewAllSubjects();
+            myconsoleView.DisplayMessage("Enter the subject ID to assign:");
+            int subjectID = myconsoleView.GetIntInput();
+            Console.Clear();
+            ViewAllTeachers();
+            myconsoleView.DisplayMessage("Subject ID selected: " + subjectID);
+            myconsoleView.DisplayMessage("Enter the teacher ID to assign:");
+            int teacherID = myconsoleView.GetIntInput();
+            int rowsAffected = storageManager.InsertSubjecttoTeacher(teacherID,subjectID);
+            myconsoleView.DisplayMessage($"Rows affected: {rowsAffected}"); 
+
         }
 
         private static void ViewAllTopics()
@@ -493,13 +555,13 @@ namespace Topics.View
         private static void InsertSubjects()
         {
             ViewAllSubjects();
-            myconsoleView.DisplayMessage("Enter the subject's name to insert:");
+            myconsoleView.DisplayMessage("Enter the new subject's name to insert:");
             string subjectName = myconsoleView.GetInput();
-            myconsoleView.DisplayMessage("Enter the subject description to insert:");
+            myconsoleView.DisplayMessage("Enter the new subject's description to insert:");
             string subjectDescription = myconsoleView.GetInput();
-            myconsoleView.DisplayMessage("Enter the subject year level to insert:");
-            int subjectYearLevel = myconsoleView.GetIntInput();
-            int generatedID = storageManager.InsertSubject(subjectName, subjectDescription, subjectYearLevel);
+            myconsoleView.DisplayMessage("Enter the new subject's level to insert:");
+            int subjectLevel = myconsoleView.GetIntInput();
+            int generatedID = storageManager.InsertSubject(subjectName, subjectDescription, subjectLevel);
             myconsoleView.DisplayMessage($"Subject inserted. Generated ID: {generatedID}");
         }
         private static void DeleteSubjectsByID()
@@ -510,7 +572,7 @@ namespace Topics.View
             int subjectID = myconsoleView.GetIntInput();
             try
             {
-                rowsAffected = storageManager.DeleteSubject(subjectID, "" /*subjectName*/, "" /*subjectDescription*/, 0 /*subjectYearLevel*/);
+                rowsAffected = storageManager.DeleteSubject(subjectID);
                 if (rowsAffected > 0)
                 {
                     myconsoleView.DisplayMessage($"Rows affected: {rowsAffected}");
